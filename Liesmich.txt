@@ -1,5 +1,11 @@
-Fozzys Media Organizer 3.1 Beta  |  Windows x64
+Fozzys Media Organizer 3.1 Beta 2  |  Windows x64
 
+Keine EXE im ZIP?
+Das GitHub-Archiv enthält Quellcode. Öffne docs/INSTALL.html für die
+Schritt-für-Schritt-Anleitung mit allen PowerShell-Befehlen.
+Danach findest du das Windows-ZIP im Unterordner dist.
+
+Windows-Paket starten
 Das ZIP vollständig in einen eigenen beschreibbaren Ordner entpacken.
 Fozzys Media Organizer.exe starten. Microsoft Edge WebView2 ist erforderlich.
 Für Tests Kopien verwenden. Direktes Löschen ist endgültig.
@@ -7,5 +13,9 @@ Handbuch mit Bildern in docs/Handbuch.html, Versionshinweise in CHANGELOG.md.
 Eine aktualisierte Version immer separat entpacken. Alte Quarantäne behalten.
 Keine automatischen Downloads ohne Aktivierung unter Updates.
 
-Extract the full ZIP, run Fozzys Media Organizer.exe and select EN.
+No EXE in the ZIP?
+Open docs/INSTALL.html and choose English. Follow the PowerShell steps
+to create the Windows ZIP in dist. If you already have that package,
+extract it completely and keep the App folder next to the EXE.
+Run Fozzys Media Organizer.exe and select EN.
 See docs/Guide.html for instructions. Test with copies. Direct deletion is final.

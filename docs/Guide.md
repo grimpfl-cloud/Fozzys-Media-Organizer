@@ -1,5 +1,7 @@
 # Fozzys Media Organizer · 3.1 Beta
 
+**No EXE in the download?** [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) is a source release. Follow the [Windows build instructions](INSTALL.md#english) to create the portable app.
+
 ## Set up
 
 Extract the entire Windows x64 ZIP to a writable folder. Launch **Fozzys Media Organizer.exe**. Microsoft Edge WebView2 Runtime must be installed. Choose **EN** at the top. Some diagnostics and CSV exports remain in German.

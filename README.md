@@ -6,13 +6,17 @@
 
 Find identical photos and videos even after renaming, compare local and NAS folders and move missing files into year folders. Detected Apple Live Photos stay outside the results. Processing runs on your PC.
 
-[Deutsches Handbuch](docs/Handbuch.md) · [English guide](docs/Guide.md) · [Release notes](CHANGELOG.md) · [Safety](SECURITY.md) · [Build and release](docs/Release.md)
+[Installation · Windows](docs/INSTALL.md) · [Deutsches Handbuch](docs/Handbuch.md) · [English guide](docs/Guide.md) · [Release notes](CHANGELOG.md) · [Safety](SECURITY.md) · [Build and release](docs/Release.md)
+
+**Keine EXE im Download?** Die [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) enthält auf GitHub nur den Quellcode. Mit der [Windows-Anleitung](docs/INSTALL.md) erstellst du daraus die portable App.
+
+**No EXE in the download?** [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) is a source release. Follow the [Windows build instructions](docs/INSTALL.md#english) to create the portable app.
 
 ![Compare two generated sample pictures in the German interface](docs/compare.png)
 
 ## Erste Schritte
 
-1. Das Windows-ZIP vollständig in einen beschreibbaren Ordner entpacken. **Fozzys Media Organizer.exe** starten. Windows x64 mit Microsoft Edge WebView2 Runtime erforderlich.
+1. Das selbst erstellte Windows-ZIP vollständig in einen beschreibbaren Ordner entpacken. **Fozzys Media Organizer.exe** starten. Windows x64 mit Microsoft Edge WebView2 Runtime erforderlich.
 2. Mit einer Kopie eines kleinen Fotoordners testen. **Ordner wählen → Scan starten → Identisch** zeigt die Vergleichsansicht. Der Papierkorb verschiebt in Quarantäne.
 3. Für einen Abgleich mit dem Archiv **Nach Jahr sortieren → Eigene Auswahl** öffnen. Quellordner und Zielordner angeben. Für das Jahr ist „Dateidatum“ vorausgewählt. Vorschau erstellen und die beiden unterstrichenen Pfade vergleichen.
 
@@ -34,15 +38,6 @@ Extract the entire Windows package to a writable folder and launch **Fozzys Medi
 
 ## Development
 
-The source archive excludes the runtime and private data. Use Windows x64 with Python 3.12 x64. In a clean virtual environment run
-
-```powershell
-python -m pip install ziglang==0.13.0
-python -m pip install --no-deps --require-hashes -r requirements.txt
-python -m unittest discover -s tests -v
-python build.py
-```
-
-The build produces a portable ZIP and SHA-256 file under `dist`. A second build requires a fresh output directory. GitHub Actions runs tests and packages a temporary artifact. It does not publish releases.
+See [Windows setup and build](docs/INSTALL.md#english) for the complete PowerShell commands. The public GitHub Actions workflow runs tests and builds the app. Only private repositories upload temporary artifacts.
 
 [MIT](LICENSE) applies to original project files. See [Third-party review](THIRD_PARTY.md) before distributing binaries. This beta is unsigned. Windows and SMB acceptance tests remain open.

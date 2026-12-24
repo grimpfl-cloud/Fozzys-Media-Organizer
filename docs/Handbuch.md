@@ -1,5 +1,7 @@
 # Handbuch · 3.1 Beta
 
+**Keine EXE im Download?** Die [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) enthält auf GitHub nur den Quellcode. Mit der [Windows-Anleitung](INSTALL.md) erstellst du daraus die portable App.
+
 ## Installation und Wechsel von Version 3.0
 
 Das Windows-Paket auf dem PC vollständig entpacken, etwa unter `C:\Programme-Portable\Fozzys-3.1`. Für das Programm und seine lokalen Daten einen beschreibbaren Ordner wählen. Die Fotos können auf dem NAS bleiben. Die [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) muss vorhanden sein. Das Programm benötigt keine separate Python-Installation.
