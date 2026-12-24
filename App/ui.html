@@ -1,0 +1,807 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fozzys Media Organizer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101517;color:#eef4f3;font:15px/1.5 "Segoe UI",system-ui,sans-serif;--mint:#9ae6bd;--muted:#a9b9ba;--line:#334144}header{border-bottom:1px solid var(--line);background:#151c1e}main,header>div{max-width:1500px;margin:auto;padding:20px clamp(16px,3vw,48px)}header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}strong{font-size:19px;letter-spacing:-.4px}small,.muted{color:var(--muted);font-size:13px}.grow{flex:1}.mint{color:var(--mint)}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-1px;margin:12px 0 15px}h2{font-size:19px;margin:0}button,input{font:inherit;color:inherit;background:#253034;border:1px solid #3b494d;border-radius:9px;padding:10px 15px}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--mint)}button:disabled{opacity:.42;cursor:default}input[type=text]{min-width:220px;background:#101618}input[type=checkbox]{accent-color:var(--mint);width:17px;height:17px;vertical-align:middle}.primary,.active{background:var(--mint);color:#112b21;border-color:transparent}.panel,article{background:#192124;border:1px solid var(--line);border-radius:15px;padding:20px}.space{margin-top:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 24px;gap:12px}.stats div{padding:16px;background:#1a2225;border-radius:12px;border:1px solid var(--line)}.stats b{font-size:23px;display:block;margin-top:3px}progress{width:100%;accent-color:var(--mint);height:9px}#current{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}nav{gap:7px;margin-bottom:15px}nav button{padding:8px 12px;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.preview{display:grid;place-items:center;background:#0d1214;height:260px;overflow:hidden;border-radius:9px;margin:0 0 14px}.preview img{max-width:100%;max-height:260px;cursor:zoom-in}.path{overflow-wrap:anywhere;font-size:13px;color:var(--muted);margin:7px 0 12px}.warn{color:#ffd18e}article:has(:checked){border-color:#ffbe72}article{overflow-wrap:anywhere}#notice{position:sticky;top:8px;background:#453123;color:#ffe1b6;z-index:2;padding:12px;overflow-wrap:anywhere;border-radius:10px}#notice:empty,[hidden]{display:none!important}.bar{position:relative;background:#192124;padding:14px;border:1px solid var(--line);border-radius:12px}.empty{text-align:center;padding:34px 20px}dialog{background:#131819;color:white;border:1px solid var(--line);border-radius:14px;max-width:94vw}dialog::backdrop{background:#000b}dialog img{max-width:86vw;max-height:78vh;display:block}button:focus-visible,input:focus-visible{outline:2px solid var(--mint)}@media(max-width:750px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.preview,.preview img{max-height:210px}header>div{gap:7px}.panel{padding:14px}}
+select{background:#213034;border:1px solid var(--line);border-radius:8px;color:#eef4f3;padding:11px;font:inherit}.list{overflow:auto;max-height:62vh;border:1px solid var(--line);border-radius:13px;margin:12px 0}.list table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.list th{position:sticky;top:0;background:#233033;text-align:right}.list th button{border:0;background:transparent;white-space:nowrap;color:#c5d6d4;font-size:14px}.list td{text-align:right;border-top:1px solid #293638;padding:11px 15px;white-space:nowrap}.list td:first-child,.list th:first-child{text-align:left;overflow-wrap:anywhere;white-space:normal;min-width:220px}.list tr:hover{background:#1b282b}.meter{height:4px;background:#67c8a9;border-radius:4px;margin:5px 0 0 auto}.filelink{padding:0;color:var(--mint);border:0;background:none;text-align:left;overflow-wrap:anywhere}.filelink:hover{text-decoration:underline}.badge{color:#93adb2;font-size:10px;font-weight:bold;letter-spacing:1px;margin-right:6px}#switch{color:var(--mint)}
+button.danger{background:#ff968a;color:#34100e;border-color:#ffc1b6} .dangertext{color:#ffb1a7}.rates{margin-top:14px;background:#131c20;border:1px solid #334144;border-radius:12px;padding:12px 16px;font-variant-numeric:tabular-nums}.meterGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:9px 0}.meterGrid strong{display:block;font-size:clamp(16px,1.55vw,20px)}.meterGrid div:first-child strong{color:var(--mint)}.rates .note{border-top:1px solid var(--line);padding-top:8px}@media(max-width:850px){.meterGrid{grid-template-columns:1fr 1fr}}
+
+html{scrollbar-gutter:stable}
+#qcurrent{max-width:32ch;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:13px}
+#results.comparing{min-height:100vh;overflow-anchor:none}
+.compareNav{display:grid;grid-template-columns:minmax(0,1fr) auto 112px 112px;align-items:center;gap:10px;min-height:48px}
+.compareNav h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compareNav label{white-space:nowrap}
+.compareNav button{white-space:nowrap;padding-inline:5px}
+@media(max-width:760px){.compareNav{grid-template-columns:minmax(0,1fr) 92px 92px;gap:6px;grid-template-rows:30px 48px}.compareNav h2{grid-column:1/-1}.compareNav label{font-size:0}.compareNav select{font-size:14px;max-width:100%}#qcurrent{display:none}}
+.imageBox{position:relative}
+.photoAction{position:absolute;top:10px;right:10px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;padding:0;background:#261b1cf2;border:1px solid #ffaba2;color:#ffaba2;box-shadow:0 2px 10px #0006;transition:opacity .15s,background .15s}
+.photoAction:hover{color:white;background:#ad3533;border-color:white}
+.imageBox:not(:hover) .photoAction:not(:focus-visible):not(.undo){opacity:0;pointer-events:none}
+.photoAction.undo{background:#9ae6bd;color:#10271d;border-color:#e4ffef}
+.photoAction.undo:hover{background:#d3ffe6}
+.imageBox.held img{opacity:.85}
+.imageBox.held:after{content:"In Quarantäne";position:absolute;bottom:8px;left:8px;background:#101517e6;color:#bef5d9;border-radius:10px;padding:8px 14px;white-space:nowrap;pointer-events:none}
+@media(hover:none){.imageBox .photoAction{opacity:1!important}}
+
+.qrow{display:grid;grid-template-columns:154px minmax(0,1fr) auto;align-items:center;gap:18px;padding:14px}
+.qthumb{min-width:0;grid-template-columns:minmax(0,1fr);width:100%;height:104px;display:grid;place-items:center;overflow:hidden;padding:0;background:#0d1214;font-size:13px;font-weight:400;cursor:zoom-in}
+.qthumb img{width:100%;height:104px;object-fit:contain}
+.qrow .path{color:var(--muted);font-size:13px}
+.qrow b{font-size:16px}
+.qrow small{color:var(--mint)}
+@media(max-width:800px){.qrow{grid-template-columns:100px minmax(0,1fr);gap:10px}.qrow>button:last-child{grid-column:1/-1}}
+#vrows a{color:#92ddff;text-decoration:underline;text-underline-offset:3px;line-height:1.55}
+#vrows a:hover,#vrows a:focus{color:white}
+#vrows .danger{display:block;margin-top:8px;font-size:12px;padding:7px 10px;white-space:nowrap}
+#vrows td:nth-child(3),#vrows td:nth-child(4){width:29%}
+
+body{--mint:#75e5cf;--line:#314158;--muted:#a9bad0;background:#0d1523;color:#e9f1fc;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#121e30;border-bottom:1px solid var(--line)}
+header>div{padding-block:14px;gap:12px}
+header strong{font-weight:750;font-size:21px}header strong span{font-weight:480;color:#d3dfee}
+.version,.kicker{font-size:11px;letter-spacing:1.55px;font-weight:700;color:var(--mint)}
+.version{background:#173d40;padding:4px 9px;border-radius:6px;letter-spacing:1px}
+.hero{margin:8px 0 18px}.hero h1{margin:2px 0}
+.panel,article,dialog,.stats>div,.list th,.rates{background:#152237;border-color:var(--line)}
+.stats>div{border-radius:13px;border:1px solid var(--line);padding:16px 21px}
+.stats b{font-size:24px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}
+input[type=text],.imageBox,.qthumb{background:#0d1728}
+button,select,input{background:#1b2c44;border-color:#374b67}
+button:hover:enabled{border-color:var(--mint);filter:brightness(1.09)}
+button.active,.primary{background:var(--mint);color:#082925}
+button.danger{background:#ffaba0;color:#360e11}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ffc883;outline-offset:3px}
+#quick{color:var(--mint);border-color:#38706e}
+#prefs{max-width:min(94vw,540px)}
+#vrows tr:hover,.list tr:hover{background:#1f3047}
+#results>.empty{border:1px dashed #3e5674;background:#101c2e;padding:42px 18px}
+html[lang=en] .imageBox.held:after{content:"In quarantine"}
+#video .row>strong.mint{min-width:132px;font-size:16px}
+</style>
+<header><div><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 64 64">
+<rect width="46" height="46" rx="17" fill="#192943"/>
+<path d="M7 9 25 19H39L57 9 54 38 32 56 10 38Z" fill="#ff985a"/>
+<path d="M12 17 21 23 14 29M52 17 43 23 50 29" fill="#8f392d"/>
+<path d="M10 34Q25 32 32 46Q39 32 54 34L54 38 32 56 10 38Z" fill="#fff2df"/>
+<circle cx="32" cy="33" r="13" fill="#162435" stroke="#fff2df" stroke-width="2.5"/>
+<circle cx="32" cy="33" r="7" fill="#67dfce"/><circle cx="35" cy="30" r="3" fill="#fff"/>
+<path d="M27 48H37L32 53Z" fill="#192943"/></svg>
+<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.1 BETA 2</small><span class="grow"></span>
+<button id="switch">Nach Jahr sortieren →</button><button id="options">Updates</button><select id="language" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div></header>
+<dialog id="prefs"><h2>Updates</h2><p id="uHint"></p><label>GitHub Repository<br><input type="text" id="repo" placeholder="Owner/Repository" style="width:100%"></label>
+<p><label><input id="autoUpdate" type="checkbox"><span id="uLabel"></span></label></p>
+<div class="row"><button id="uClose">Schließen</button><button id="uSave">Speichern</button><button id="uCheck" class="primary">Jetzt prüfen</button></div><p class="path mint" id="uState" role="status"></p></dialog>
+<main><div id="notice"></div><section id="video" hidden>
+<h1 id="moveTitle">Medien nach Jahr sortieren</h1>
+<div class="row" style="margin-bottom:15px"><button id="full">Alle Fotos &amp; Videos nach Jahr verschieben</button><button id="custom" class="active">Eigene Auswahl</button></div>
+<section class="panel">
+<div class="row"><strong class="mint">Quellordner</strong><input id="va" class="grow" type="text" placeholder="Quellordner für Fotos und Videos" aria-label="Quellordner"><button id="pa">Quelle wählen</button></div>
+<div class="row space"><strong class="mint">Zielordner</strong><input id="vb" class="grow" type="text" placeholder="Zielordner für die Jahresordner" aria-label="Zielordner"><button id="pb">Ziel wählen</button></div>
+<div class="space"><label><input id="byyear" type="checkbox" checked> Jahresordner vor die Originalstruktur setzen</label></div>
+<div class="row space"><label for="policy">Aktion</label><select id="policy">
+<option value="normal">Verschieben</option>
+<option value="merge">Fehlende verschieben &amp; Duplikate im Quellordner löschen</option>
+<option value="prune">Nur bereits im Zielordner vorhandene Kopien aus dem Quellordner löschen</option>
+</select><label for="dateMode">Jahr</label><select id="dateMode"><option value="file" selected>Dateidatum</option><option value="auto">Automatisch · Aufnahme bevorzugen</option></select></div>
+<p class="dangertext" id="cleanHint" hidden>Endgültiges Löschen im Quellordner ohne Quarantäne. Vor jeder Löschung muss eine bytegleiche Datei im Zielordner vorhanden sein. Geschützte Dateiverbünde werden übersprungen.</p>
+<p id="allnote" hidden class="warn">Fotos und Videos einschließlich Kopien. Geschützte Verbünde sowie AAE und XMP bleiben im Quellordner. Der Zielordner wird übersprungen.</p>
+<div id="settings"><div class="row space"><select id="media" aria-label="Medienart"><option value="photo">Nur Fotos</option><option value="video">Nur Videos</option><option value="both">Fotos und Videos</option></select><label><input id="unique" type="checkbox" checked> Ein Exemplar pro Inhalt · Ziel abgleichen</label></div>
+<div class="row space"><label><input id="encoded" type="checkbox" checked> Kodierjahr als letzte Möglichkeit</label><label class="warn"><input id="pairs" type="checkbox"> Andere geschützte Dateien einzeln verschieben</label></div>
+<p class="muted">Die Videosuche prüft die Quelle bei jeder Vorschau neu. Im Modus „Verschieben“ bleiben zusätzliche Kopien bei aktiviertem Zielabgleich im Quellordner. Der Schutz hält gleichnamige Dateien zusammen.</p></div>
+<p class="mint">Nur bestätigte Videos werden eingeplant. Erkannte Live Photos, mögliche Bildpaare und unklare Videodateien bleiben im Quellordner.</p>
+<div class="row"><button id="plan" class="primary">Vorschau erstellen</button><button id="vstop" hidden>Anhalten</button><span class="grow"></span><button id="videoStats" hidden>Statistik</button><span id="vinfo" class="mint"></span></div>
+<progress id="vprogress" hidden></progress><div id="vpath" class="muted path"></div><div class="rates" id="videoRates" hidden></div>
+</section>
+<div class="stats"><div><small>Geplant</small><b id="vcount">–</b></div><div><small>Verschoben</small><b id="vmoved">–</b></div><div><small>Übersprungen</small><b id="vlocked">–</b></div><div><small>Fehler</small><b id="verrors">–</b></div></div>
+<div class="row" id="years"></div>
+<div id="vresult" hidden><div id="overview" class="space mint"></div>
+<div id="tools" class="row panel space">
+<select id="scopeSelect" aria-label="Auswahl auf Seiten, Jahre oder Dateitypen anwenden"></select>
+<button id="selectPlus">✓ Auswählen</button><button id="selectMinus">Abwählen</button>
+<span id="marked" class="mint grow"></span><button id="vmove" class="primary">Dateimanager →</button></div>
+<dialog id="manager" style="width:650px"><h2>Dateimanager · Auswahl ausführen</h2>
+<p id="managerCount" class="mint"></p><div id="managerPaths" class="path"></div>
+<p>Die Auswahl gilt für alle Seiten zusammen. Bereits vorhandene Dateien im Zielordner bleiben erhalten.</p>
+<p id="managerHint" class="warn"></p>
+<div class="row"><button id="cancelMove">Abbrechen</button><button class="primary" id="okMove">Auswahl jetzt verschieben</button></div></dialog>
+<div class="row space"><button id="vexport">CSV exportieren ↓</button><span class="grow"></span><button id="prev">←</button><span id="pager"></span><button id="next">→</button></div>
+<p class="muted">Unterstrichene Pfade öffnen die Datei in Windows. Geplante Ziele sind reiner Text. <strong class="warn">„Quelle löschen“ entfernt die Datei aus dem Quellordner sofort nach dem Inhaltsvergleich. Kein Papierkorb.</strong></p>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Wahl</th><th>Größe</th><th>Quellordner</th><th>Zielordner</th><th>Jahr aus</th><th>Status</th></tr></thead><tbody id="vrows"></tbody></table></div>
+</div></section>
+<section id="photoscreen"><div class="row hero"><div class="grow"><small class="kicker">MEDIENBIBLIOTHEK</small><h1>Fotos & Videos prüfen</h1></div><button id="quick">Alle Fotos &amp; Videos nach Jahr verschieben</button></div>
+<section class="panel"><div class="row"><input type="text" class="grow" id="path" aria-label="Medienordner" placeholder="Ordnerpfad, z. B. &#92;&#92;DiskStation&#92;photo"><button id="pick">Ordner wählen</button><button id="scan" class="primary">Scan starten</button></div>
+<div class="row space"><label><input id="visual" type="checkbox"> Auch ähnliche Fotos suchen</label><label><input id="fresh" type="checkbox"> Ohne Cache prüfen</label><span class="grow"></span><small id="qcurrent" class="mint"></small><button id="rulesBtn">Dateischutz</button><button id="qedit">Quarantäneordner</button><button id="scanStats" hidden>Statistik</button></div>
+<div id="running" hidden class="space"><div class="row"><b id="phase"></b><span id="counts" class="grow"></span><button id="pause">Pausieren</button></div><progress id="progress"></progress><div id="current" class="muted"></div><div class="rates" id="scanRates" hidden></div></div></section>
+<div class="stats"><div><small id="np">Fotos</small><b id="photos">–</b></div><div><small id="nv">Videos</small><b id="videos">–</b></div><div><small>Dateien gesamt</small><b id="all">–</b></div><div><small id="nc">Kopien gesamt¹</small><b id="saving" class="mint">–</b></div></div>
+<dialog id="rulesDialog" style="width:670px"><h2>Dateischutz</h2>
+<p class="muted">Die App prüft Dateien mit gleichem Basisnamen im selben Ordner. Nach dem Speichern ist ein neuer Scan nötig.</p>
+<div id="rulesList" style="display:grid;gap:14px"></div>
+<p class="muted">Erkannte Live Photos bleiben bei jeder Einstellung ausgeblendet.</p>
+<div class="row"><button id="rulesCancel">Abbrechen</button><span class="grow"></span><button class="primary" id="rulesSave">Speichern und Scan zurücksetzen</button></div></dialog>
+<dialog id="qdialog" style="width:720px"><h2>Quarantäneordner wählen</h2>
+<p>Die zentrale Quarantäne übernimmt den vollständigen Quellpfad ab Laufwerk oder NAS-Server und Freigabe. Bei belegtem Ziel wird unter „Konflikte“ ein nummerierter Unterordner verwendet. Bereits verschobene Dateien bleiben am bisherigen Ort.</p>
+<div class="row"><input id="qinput" type="text" class="grow" aria-label="Quarantänepfad" placeholder="z. B. &#92;&#92;DiskStation&#92;photo&#92;Quarantaene"><button id="qpick">Durchsuchen …</button></div>
+<p class="muted">Lokalen Ordner oder NAS-Pfad eingeben. Beim Speichern wird der letzte Unterordner bei Bedarf erstellt und der Schreibzugriff kurz getestet.</p>
+<label><input type="checkbox" id="qlocal"> Wie bisher in jedem Quellordner ablegen</label>
+<p id="qerror" class="warn path"></p>
+<div class="row"><button id="qcancel">Abbrechen</button><button id="qsave" class="primary">Speichern</button></div></dialog>
+<div id="batchbar" class="row panel" hidden style="margin-bottom:16px"><div class="grow"><b>Identische Kopien gesammelt bereinigen</b><div class="muted">Dateiverbünde einzeln prüfen.</div></div><button id="bulk" class="primary">Sammelaktion öffnen</button></div>
+<dialog id="batchDialog" style="width:820px">
+<h2>Identische Kopien bereinigen</h2>
+<div class="row space"><label for="operation">Aktion</label><select id="operation"><option value="quarantine">In Quarantäne verschieben</option><option value="deleteMedia">Direkt löschen · Fotos &amp; Videos</option></select></div><p class="path mint" id="bdest"></p>
+<p class="muted path" id="scope"></p>
+<div class="row"><select id="medium" aria-label="Umfang"><option value="all">Fotos und Videos</option><option value="photo">Nur Fotos</option><option value="video">Nur Videos</option></select>
+<select id="rule" aria-label="Behalten"><option value="old">Älteste Änderung behalten</option><option value="new">Neueste Änderung behalten</option><option value="path">Kürzesten Pfad behalten</option></select></div>
+<p class="muted">Die Regel gilt für den gesamten Scan. Bei aktivem Schutz haben geschützte Exemplare Vorrang. Änderungszeiten können vom Aufnahmedatum abweichen. Ähnliche Bilder sind ausgeschlossen.</p>
+<div id="overrideBox" hidden><label class="warn"><input type="checkbox" id="ignorePairs" autocomplete="off"> Schutz ignorieren und ausschließlich identische Duplikate löschen</label>
+<p class="muted">Auch geschützte Kopien des gewählten Medientyps werden berücksichtigt. AAE und XMP bleiben bestehen. Die Zuordnung zu Bearbeitungen kann verloren gehen.</p></div>
+<h2 class="mint" id="quantity"></h2><p id="locked"></p>
+<details><summary>Beispiele ansehen</summary><div id="examples" class="path"></div></details>
+<p id="normalNote">Eine Kopie pro Gruppe bleibt mindestens erhalten. Die ausgewählten Dateien verschwinden aus ihren Ordnern. Prüfe vorher deine separate Sicherung. Die Quarantäne belegt weiterhin Speicher.</p>
+<p class="dangertext" id="deleteNote" hidden>Ein Klick löscht die ausgewählten Kopien endgültig ohne weitere Rückfrage. Die App kann sie nicht zurückholen. Prüfe deine separate Sicherung. Pro Gruppe bleibt mindestens ein Exemplar erhalten.</p><div class="row"><button id="bcancel">Abbrechen</button><button id="bcsv">Plan als CSV</button><span class="grow"></span><button id="brun" class="primary" disabled>In Quarantäne verschieben</button></div>
+</dialog>
+<nav><button class="active">Identisch</button><button>Ähnlich</button><button>Quarantäne</button><button>Hinweise</button><button>Speicher</button><span class="grow"></span><button id="csv" disabled>CSV exportieren ↓</button></nav>
+<section id="results"></section>
+<p class="muted">¹ Größe der zusätzlichen identischen Dateien, einschließlich geschützter Paare. Die Quarantäne belegt Platz am gewählten Ziel. Die Statistik bezieht sich auf den letzten Scan.</p>
+<dialog id="zoom"><img alt="Größere Vorschau"><button class="space" onclick="this.parentNode.close()">Schließen</button></dialog></section></main>
+<dialog id="metrics" style="width:min(780px,90vw)"><div class="row"><h2 class="grow">Letzte Statistik</h2><button onclick="this.closest('dialog').close()">Schließen</button></div><div class="rates" id="lastRates"></div></dialog>
+<script>
+/*lang*/
+
+const $=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')].slice(0,5)
+let s={},kind=4,pos=0,waiting=false,busy=false,urls=[],revision=0
+const num=n=>n.toLocaleString(locale),size=n=>{let i=0;while(n>=1000&&i<4){i++;n/=1000}return n.toLocaleString(locale,{maximumFractionDigits:2})+' '+['B','KB','MB','GB','TB'][i]}
+function msg(t=''){$('notice').textContent=t}
+async function call(a,d={},binary=false){
+ const r=await fetch('/'+a,{method:'POST',headers:{'X-Fozzy':location.pathname.slice(1)},body:JSON.stringify({session:s.session,...d})})
+ if(!r.ok)throw Error(await r.json()||'Datei nicht verfügbar')
+ return binary?r.blob():r.json()
+}
+const ruleNames={side:'AAE- und XMP-Begleitdateien schützen',json:'JSON-Begleitdateien schützen',raw:'RAW- und JPG-Kombinationen schützen',same:'Andere gleichnamige Fotos und Videos schützen',off:'Dateiverbundschutz deaktivieren'}
+const fields={}
+$('rulesBtn').onclick=async()=>{
+ const values=await call('rules')
+ const box=$('rulesList');box.replaceChildren()
+ for(const [key,title] of Object.entries(ruleNames)){
+ const line=add(box,'label','','row'),f=add(line,'input')
+ f.type='checkbox';f.checked=values[key];fields[key]=f;line.append(title)
+ }
+ fields.off.onchange=()=>{for(const key of Object.keys(fields))if(key!=='off')fields[key].disabled=fields.off.checked}
+ fields.off.onchange();$('rulesDialog').showModal()
+}
+$('rulesCancel').onclick=()=>$('rulesDialog').close()
+$('rulesSave').onclick=async()=>{
+ const rules=Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.checked]))
+ await call('setRules',{rules:{...rules,live:true}})
+ kind=4;dirty=true;await poll(true);$('rulesDialog').close();msg('Dateischutz gespeichert. Bitte erneut scannen.')
+}
+let qtarget=null
+const qlabel=()=>qtarget||'Je Quellordner · .Fozzy-Quarantaene'
+function showTarget(v){qtarget=v;$('qedit').title=$('qcurrent').title=$('qcurrent').textContent=qlabel()}
+call('qGet').then(showTarget)
+$('qedit').onclick=async()=>{
+ showTarget(await call('qGet'))
+ $('qinput').value=qtarget;$('qlocal').checked=false;$('qinput').disabled=false
+ $('qerror').textContent='';$('qdialog').showModal()
+}
+$('qlocal').onchange=()=>{$('qinput').disabled=$('qlocal').checked}
+$('qpick').onclick=async()=>{
+ try{let v=await call('pick');if(v){$('qlocal').checked=false;$('qinput').disabled=false;$('qinput').value=v}}
+ catch(e){$('qerror').textContent=e.message}
+}
+$('qcancel').onclick=()=>$('qdialog').close()
+$('qsave').onclick=async()=>{
+ let value=$('qlocal').checked?'':$('qinput').value.trim().replace(/^"|"$/g,'')
+ if(!$('qlocal').checked&&!value){$('qerror').textContent='Bitte einen Ordner eingeben oder den bisherigen Modus wählen.';return}
+ $('qerror').textContent='Prüfe Schreibzugriff …'
+ $('qsave').disabled=true
+ try{showTarget(await call('qSet',{value}));$('qdialog').close();msg()}
+ catch(e){$('qerror').textContent=e.message}
+ finally{$('qsave').disabled=false}
+}
+window.onunhandledrejection=e=>msg(e.reason.message)
+function add(parent,tag,text='',cls=''){let el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+function btn(p,t,f){let b=add(p,'button',t);b.onclick=f;return b}
+$('pick').onclick=async()=>{let p=await call('pick');if(p)$('path').value=p}
+$('scan').onclick=async()=>{
+ msg();if(busy)return
+ let path=$('path').value.trim().replace(/^"|"$/g,'')
+ if(!path)return msg('Bitte zuerst einen Ordner angeben.')
+ await call('scan',{path,visual:$('visual').checked,fresh:$('fresh').checked})
+ pos=0;kind=4;table.base='';table.page=0;dirty=false;$('pause').disabled=false;await poll(true)
+}
+$('pause').onclick=async()=>{await call('stop');$('pause').disabled=true;$('pause').textContent='Pausiert gleich …'}
+$('csv').onclick=async()=>{let url=URL.createObjectURL(await call('report',{},true));let a=document.createElement('a');a.href=url;a.download='Fozzys-Treffer.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+tabs.forEach((b,k)=>b.onclick=()=>{kind=k;pos=0;render()})
+function meters(name,r,active){
+ const button=$(name+'Stats')
+ throughput(name+'Rates',active?r:null)
+ button.hidden=active||!r
+ button.onclick=()=>{throughput('lastRates',r);$('metrics').showModal()}
+}
+function throughput(id,r){
+ const panel=$(id)
+ panel.hidden=!r
+ if(!r)return
+ if(!panel.childElementCount){
+ panel.innerHTML='<div class="row"><b class="mint"></b><small class="grow"></small><small></small></div><div class="meterGrid"></div><div class="muted note"></div>'
+ for(const label of ['Schreiben','Fotos','Videos','Prüfdaten lesen']){
+ const field=add(panel.children[1],'div')
+ add(field,'small',label);add(field,'strong')
+ }
+ }
+ const header=panel.firstChild.children,fields=panel.querySelectorAll('strong')
+ const fmt=n=>n>0&&n<0.01?'< 0,01':n.toLocaleString(locale,{minimumFractionDigits:2,maximumFractionDigits:2})
+ const clock=n=>[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(i=>String(i).padStart(2,'0')).join(':')
+ header[0].textContent=(r.live?'● Live · ':'Ø ')+r.phase
+ header[1].textContent=r.live?'Letzte 5 Sekunden':'Durchschnitt dieser Phase'
+ header[2].textContent='Laufzeit '+clock(Math.floor(r.elapsed))
+ fields[0].textContent=fmt(r.writeRate/1e6)+' MB/s'
+ fields[1].textContent=fmt(r.pps)+' Bilder/s'
+ fields[2].textContent=fmt(r.vps)+' Videos/s'
+ fields[3].textContent=fmt(r.readRate/1e6)+' MB/s'
+ const info=[num(r.photos)+' Fotos',num(r.videos)+' Videos',size(r.written)+' geschrieben']
+ if(r.renamed)info.push(num(r.renamed)+' ohne Datenkopie verschoben')
+ if(!r.written&&r.renamed)info.push('Nur Dateipfad geändert')
+ panel.lastChild.textContent=info.join(' · ')
+}
+
+async function poll(force=false){
+ const prev=s;s=await call('status')
+ waiting=!['Fertig','Bereit','Pausiert','Fehler'].includes(s.phase)
+ for(let id of ['scan','path','pick','fresh','visual'])$(id).disabled=waiting||busy
+ $('scan').textContent=s.phase==='Pausiert'?'Fortsetzen':'Scan starten'
+ $('rulesBtn').disabled=$('qedit').disabled=waiting||busy
+
+ $('batchbar').hidden=s.phase!=='Fertig'||!s.exact||busy
+ meters('scan',s.rates,waiting)
+ $('running').hidden=s.phase==='Bereit'&&!s.summary&&!s.rates
+ const batch=['Wiederherstellung','Sammelaktion','Quarantäne löschen'].includes(s.phase)
+ if(!waiting)$('pause').disabled=false
+ $('phase').textContent=s.phase
+ $('pause').hidden=!waiting
+ if(!$('pause').disabled)$('pause').textContent=batch?'Anhalten':'Pausieren'
+ $('counts').textContent=s.total?num(s.done)+' / '+num(s.total)+' Prüfungen · '+num(s.cached)+' aus Cache':num(s.count)+' Dateien'
+ if(s.phase==='Speicherübersicht erstellen')$('counts').textContent=num(s.done)+' / '+num(s.total)+' Dateien'
+ if(batch)$('counts').textContent=num(s.done)+' / '+num(s.total)+' Dateien'
+ if(s.summary)$('counts').textContent=s.summary
+ $('progress').hidden=!waiting
+ if(s.total){$('progress').max=s.total;$('progress').value=s.done}else $('progress').removeAttribute('value')
+ $('current').textContent=s.current
+ $('np').textContent=num(s.photos)+' Fotos';$('nv').textContent=num(s.videos)+' Videos'+(s.qtCount?' · '+num(s.qtCount)+' separat geprüft':'')
+ $('photos').textContent=size(s.pbytes);$('videos').textContent=size(s.vbytes)
+ $('nc').textContent=num(s.copies||0)+' Duplikate¹';$('all').textContent=num(s.count);$('saving').textContent=size(s.saved)
+ tabs[0].textContent='Identisch · '+s.exact;tabs[1].textContent='Ähnlich · '+s.similar;tabs[3].textContent='Hinweise · '+s.errors
+ $('csv').disabled=s.phase!=='Fertig'||busy
+ if(force||s.phase!==prev.phase||s.session!==prev.session)await render()
+}
+async function change(action,data){
+ if(busy||waiting)return
+ busy=true;msg('Dateien werden geprüft. Bitte das Programm geöffnet lassen.')
+ document.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{await call(action,data);msg()}catch(e){msg(e.message+' · Bitte Scan und Hinweise prüfen.')}
+ finally{busy=false;document.querySelectorAll('button').forEach(b=>b.disabled=false);await poll(true)}
+}
+async function render(){
+
+ const rev=++revision,R=$('results');R.classList.toggle('comparing',kind<2&&s.phase==='Fertig'&&!!(kind?s.similar:s.exact));R.replaceChildren()
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[]
+ tabs.forEach((b,i)=>b.classList.toggle('active',i===kind))
+ const empty=t=>add(R,'div',t,'panel empty muted')
+ if(waiting&&['Wiederherstellung','Sammelaktion','Quarantäne löschen'].includes(s.phase))return empty('Bitte das Programm geöffnet lassen. Anhalten stoppt nach der aktuellen Datei.')
+ if(waiting)return empty(s.phase==='Speicherübersicht erstellen'?'Die Dateien werden ihren Ordnern zugeordnet.':s.phase==='Treffer gruppieren'?'Gleiche Inhalte werden sortiert.':'Die Suche läuft. Bereits geprüfte Dateien werden für die Fortsetzung lokal vorgemerkt.')
+ if(kind===4){
+ if(s.phase==='Fertig')return storage(R,rev)
+ return empty(s.phase==='Pausiert'?'Scan pausiert. Zum Fortsetzen denselben Ordner erneut scannen.':s.phase==='Fehler'?'Bitte die Hinweise prüfen.':'Nach dem Scan siehst du hier Ordnergrößen, Dateien und Duplikate.')
+ }
+ if(kind===3){
+ const issues=await call('issues');if(rev!==revision)return
+ if(!issues.length)return empty('Keine Hinweise vorhanden.')
+ for(let t of issues.slice(0,500))add(R,'article',t,'space')
+ if(issues.length>500)add(R,'p','Anzeige auf 500 Hinweise begrenzt.')
+ return}
+ if(kind===2){
+ const loading=add(R,'p','Quarantäne wird geladen …','mint');const rows=await call('history');loading.remove();if(rev!==revision)return
+ const tools=add(R,'div','','row space')
+ add(tools,'h2','Quarantäne · '+num(rows.length)+' Einträge','grow')
+ const purgeButton=btn(tools,'Quarantäne löschen',async()=>{
+ if(waiting||busy)return
+ purgeButton.disabled=true
+ try{
+ const plan=await call('purgePreview')
+ if(rev!==revision)return
+ if(confirm(num(plan.count)+' gesicherte Dateien aus allen verwendeten Quarantäneordnern endgültig löschen?\n\nAuch einzeln entfernte Fotos können Einzelstücke sein. Die App kann gelöschte Dateien nicht zurückholen. Veränderte und ungeprüfte Dateien bleiben erhalten.'))
+ await change('purgeRun',{key:plan.key,confirmed:true})
+ }catch(e){msg(e.message)}
+ finally{purgeButton.disabled=false}
+ })
+ purgeButton.id='purge';purgeButton.className='danger'
+ purgeButton.disabled=!rows.some(x=>x.state==='gesichert')
+ if(!rows.length)return empty('Die Quarantäne ist leer.')
+ const queue=[]
+ let workers=0
+ function enqueue(b,retry=false){
+ b.disabled=true;b.textContent='Vorschau …';b.onclick=null
+ if(retry)queue.unshift(b);else queue.push(b)
+ pump()
+ }
+ async function pump(){
+ if(workers>=2)return
+ workers++
+ try{
+ while(queue.length&&rev===revision){
+ const b=queue.shift()
+ try{
+ const blob=await call('qThumb',{id:b.dataset.uid},true)
+ if(rev!==revision)return
+ if(!blob.size)throw Error('Leere Vorschau')
+ const image=new Image()
+ image.alt=b.dataset.name
+ const url=URL.createObjectURL(blob)
+ image.src=url
+ try{await image.decode()}catch{URL.revokeObjectURL(url);throw Error('Vorschau konnte nicht angezeigt werden')}
+ if(rev!==revision){URL.revokeObjectURL(url);return}
+ urls.push(url);b.replaceChildren(image);b.title='Vergrößern · '+b.dataset.name
+ b.onclick=()=>{$('zoom').firstChild.src=url;$('zoom').showModal()}
+ }catch(e){
+ b.title=e.message
+ b.textContent=e.message.slice(0,68)+' · Erneut laden'
+ b.onclick=()=>enqueue(b,true)
+ }
+ b.disabled=false
+ }
+ }finally{workers--}
+ }
+ add(R,'p','Wiederherstellen überschreibt keine vorhandene Datei. Danach ist ein neuer Scan nötig.','muted')
+ const batches=new Map()
+ for(let x of rows)if(x.id.includes('-')){
+ const k=x.id.slice(0,33);batches.set(k,(batches.get(k)||0)+1)}
+ let index=0
+ for(let [prefix,n] of batches){
+ let line=add(R,'div','','row panel space')
+ add(line,'span',(index++===0?'Letzte offene Sammelaktion':'Sammelaktion')+' · '+prefix.slice(0,7)+' · '+num(n)+' Dateien','grow')
+ btn(line,'Gesamte Aktion zurückholen',async()=>{if(confirm(num(n)+' Dateien an ihren ursprünglichen Ort zurückholen? Vorhandene Dateien bleiben erhalten.')){kind=4;await change('batchUndo',{prefix})}})}
+ let start=0
+ function more(){
+ const end=Math.min(start+24,rows.length)
+ for(const x of rows.slice(start,end)){
+ const a=add(R,'article','','qrow space')
+ const name=x.p.split(/[\\/]/).pop()
+ const picture=add(a,'button','Vorschau …','qthumb')
+ picture.title='Vergrößern · '+name;picture.disabled=true;picture.dataset.uid=x.id
+ picture.dataset.name=name;enqueue(picture)
+ const info=add(a,'div')
+ add(info,'b',name).dataset.original='1'
+ add(info,'div','Ursprung · '+x.p,'path')
+ add(info,'div','Quarantäne · '+x.q,'path')
+ add(info,'small',x.state)
+ btn(a,'Wiederherstellen',()=>{if(confirm('Zurück an den ursprünglichen Ort?\n'+x.p))change('restore',{id:x.id})})
+ }
+ start=end
+ if(start<rows.length){let b=btn(R,'Weitere Dateien anzeigen',()=>{b.remove();more()})}
+ }
+ more();return}
+ if(s.phase!=='Fertig')return empty(s.phase==='Pausiert'?'Zum Fortsetzen denselben Ordner mit aktivem Cache erneut scannen.':s.phase==='Fehler'?'Bitte die Hinweise prüfen.':'Wähle einen lokalen Ordner oder eine NAS-Freigabe. Unterordner werden automatisch durchsucht.')
+ let total=kind?s.similar:s.exact
+ if(!total)return empty(kind?'Keine Vorschläge. Für diese Suche „Auch ähnliche Fotos suchen“ aktivieren.':'Keine identischen Gruppen gefunden. Prüfe gegebenenfalls die Hinweise.')
+ pos=Math.max(0,Math.min(pos,total-1))
+ const items=await call('group',{pos,kind});if(rev!==revision)return
+ let top=add(R,'div','','compareNav')
+ const heading=add(top,'h2','Gruppe '+(pos+1)+' von '+total+' · '+items.length+' Dateien','grow')
+ const label=add(top,'label')
+ const back=btn(top,'← Zurück',()=>{pos--;render()})
+ const next=btn(top,'Weiter →',()=>{if(remaining()>1)pos++;render()})
+ back.disabled=pos===0;next.disabled=pos+1>=total
+ add(R,'p',kind?'Ähnliche Fotos können Einzelstücke sein. Der Papierkorb verschiebt das gewählte Foto in die Quarantäne.':'Papierkorb zum Verschieben in die Quarantäne · Runder Pfeil zum Zurückholen. Eine Kopie bleibt erhalten. Dateiverbünde sind geschützt.','muted')
+ const mixed=items.some(x=>x.v!==items[0].v)
+ const allowOverride=!kind&&items.some(x=>x.lock&&!x.live)&&!mixed
+ const skip=allowOverride?add(R,'label','','warn'):null
+ const unlock=skip?add(skip,'input'):null
+ if(unlock){
+ unlock.type='checkbox';unlock.id='ignoreSingle';unlock.checked=false
+ skip.append(' Schutz ignorieren und ausschließlich identische Duplikate löschen')
+ add(R,'p','Nur für diese Gruppe. Begleitdateien bleiben bestehen und können ihre Zuordnung verlieren.','muted')
+ }
+ const boxes=[]
+ let seek
+ if(items.some(x=>x.v)){
+ label.textContent='Videobild '
+ seek=add(label,'select');seek.id='frameTime';seek.setAttribute('aria-label','Videobild')
+ for(const t of [-1,0,1,5,15,30])add(seek,'option',t<0?'Automatisch':t===0?'Anfang':t+' s').value=t
+ }
+ let grid=add(R,'div','','grid'),chosen=new Set(),pending=[]
+ let bar=add(R,'div','','row bar'),summary=add(bar,'span','Keine Datei ausgewählt','grow')
+ let go=btn(bar,'In Quarantäne verschieben',()=>{
+ let selected=items.filter(x=>chosen.has(x.id))
+ if(confirm('Ziel · '+qlabel()+'\n\nAusgewählte Kopien verschieben? Sie verschwinden aus den bisherigen Ordnern. Eine separate Sicherung sollte vorhanden sein.\n\n'+selected.map(x=>x.p).join('\n')))change('move',{ids:[...chosen],target:qtarget})
+ });go.disabled=true;bar.hidden=!!kind
+ const remove=btn(bar,'Direkt löschen',()=>{
+ const selected=items.filter(x=>chosen.has(x.id))
+ const bytes=selected.reduce((sum,x)=>sum+x.n,0)
+ const ignorePairs=!!unlock?.checked
+ change('deleteSelection',{ids:[...chosen],count:selected.length,bytes,confirmed:true,ignorePairs,pairWarningAccepted:ignorePairs})
+ })
+ remove.className='danger';remove.disabled=true;remove.hidden=mixed
+ function syncSelection(){
+ const disabled=!chosen.size||chosen.size>=remaining()
+ remove.disabled=disabled
+ remove.title='Endgültig löschen · ohne weitere Rückfrage'
+ go.disabled=disabled||items.some(x=>x.lock&&chosen.has(x.id))
+ summary.textContent=chosen.size>=remaining()?'Eine Kopie muss bleiben.':chosen.size+' ausgewählt · '+size(items.filter(t=>chosen.has(t.id)).reduce((n,t)=>n+t.n,0))+(chosen.size&&!remove.hidden?' · Direkt löschen ist endgültig und erfolgt ohne Rückfrage.':'')
+ }
+ if(unlock)unlock.onchange=()=>{
+ for(const [x,cb,badge] of boxes){
+ cb.disabled=!unlock.checked
+ badge.textContent=unlock.checked?'Schutz aufgehoben · nur direktes Löschen':'Geschützt · '+x.reason
+ if(!unlock.checked){cb.checked=false;chosen.delete(x.id)}
+ }
+ syncSelection()
+ }
+ const remaining=()=>items.filter(x=>!x.gone).length
+ const actions=[]
+ const trashIcon='<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/></svg>'
+ const undoIcon='<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></svg>'
+ function updateCards(){
+ const left=remaining()
+ next.disabled=pos+(left>1?1:0)>=(kind?s.similar:s.exact)
+ heading.textContent=left<2?'Gruppe bearbeitet · '+left+' übrig':'Gruppe '+(pos+1)+' von '+(kind?s.similar:s.exact)+' · '+left+' Dateien'
+ for(const {x,box,button,card} of actions){
+ box.classList.toggle('held',x.gone)
+ button.hidden=!x.gone&&left<=1
+ button.classList.toggle('undo',x.gone)
+ button.innerHTML=x.gone?undoIcon:trashIcon
+ button.title=x.gone?'Rückgängig – Datei wiederherstellen':'In Quarantäne verschieben'
+ button.setAttribute('aria-label',button.title)
+ const check=card.querySelector('input[type=checkbox]')
+ if(check){check.closest('label').hidden=x.gone||left<=1
+ if(x.gone||left<=1){check.checked=false;chosen.delete(x.id)}}
+ }
+ syncSelection()
+ }
+ async function quick(x,button){
+ if(busy||waiting)return
+ const oldTop=top.getBoundingClientRect().top
+ busy=true;document.body.inert=true
+ const wasGone=x.gone
+ button.textContent='…'
+ try{
+ const result=await call(wasGone?'quickUndo':'quickTrash',{id:x.id,kind,target:qtarget})
+ x.gone=!wasGone;s.session=result.session;dirty=true
+ busy=false
+ await poll()
+ }catch(e){alert(e.message)}
+ finally{
+ busy=false;document.body.inert=false
+ if(rev===revision){updateCards();window.scrollBy(0,top.getBoundingClientRect().top-oldTop)}
+ }
+ }
+ for(let x of items){
+ let card=add(grid,'article'),box=add(card,'div','','imageBox'),preview=add(box,'div',x.v?'Videobild laden …':'Vorschau laden …','preview muted')
+ if(!x.lock&&!x.live){
+ const button=btn(box,'',()=>quick(x,button))
+ button.className='photoAction';button.disabled=true
+ actions.push({x,box,card,button})
+ }
+ pending.push([x,preview])
+ add(card,'b',x.p.split(/[\\/]/).pop()).dataset.original='1';add(card,'div',x.p,'path')
+ let m=x.m
+ add(card,'div',[size(x.n),m.w?m.w+' × '+m.h:'',m.date,m.exif?'EXIF':'',m.gps?'GPS':''].filter(Boolean).join(' · '),'mint')
+ const badge=x.reason?add(card,'div',(x.live?'Nur als Paar · ':x.lock?'Geschützt · ':'Einzeln prüfen · ')+x.reason,'warn space'):null
+ if(!kind&&!x.live&&(!x.lock||allowOverride)){
+ let label=add(card,'label'),cb=add(label,'input');cb.type='checkbox';cb.className='space';label.append(' Kopie auswählen')
+ if(x.lock){cb.disabled=true;boxes.push([x,cb,badge])}
+ cb.onchange=()=>{if(cb.checked)chosen.add(x.id);else chosen.delete(x.id);syncSelection()}
+ }
+ }
+ if(actions.length)updateCards()
+ const entries=pending.slice()
+ let generation=0
+ function previews(second,onlyVideo=false){
+ const current=++generation
+ const queue=entries.filter(([x])=>!onlyVideo||x.v)
+ for(const [x,p] of queue)if(x.v)p.textContent='Videobild laden …'
+ async function load(){while(queue.length&&rev===revision&&current===generation){
+ const [x,p]=queue.shift()
+ try{
+ const blob=await call('thumb',{id:x.id,second},true)
+ if(rev!==revision||current!==generation)return
+ if(!blob.size)throw Error('Keine Vorschau verfügbar')
+ if(p.dataset.url)URL.revokeObjectURL(p.dataset.url)
+ const u=URL.createObjectURL(blob);urls.push(u);p.dataset.url=u;p.replaceChildren()
+ const img=add(p,'img');img.onload=()=>{const b=p.parentElement?.querySelector('.photoAction');if(b)b.disabled=false};img.src=u;img.alt=x.v?'Videobild':'Vorschau'
+ img.onclick=()=>{$('zoom').firstChild.src=u;$('zoom').showModal()}
+ }catch(e){if(current===generation)p.textContent=x.v?e.message:'Keine Vorschau verfügbar'}
+ }}
+ load();load()
+ }
+ if(seek)seek.onchange=()=>previews(Number(seek.value),true)
+ previews(-1)
+}
+let proposal=null,seq=0
+async function previewBatch(){
+ const number=++seq
+ $('brun').disabled=$('bcsv').disabled=true
+ const action=$('operation').value,del=action==='deleteMedia'
+ $('overrideBox').hidden=true
+ $('ignorePairs').checked=false
+ $('medium').disabled=false
+ $('normalNote').hidden=del;$('deleteNote').hidden=!del
+ $('bdest').hidden=del
+ $('brun').className=del?'danger':'primary'
+ const d={media:$('medium').value,rule:$('rule').value,action,ignorePairs:del&&$('ignorePairs').checked}
+ $('quantity').textContent='Kopien und Dateigrößen berechnen …'
+ const b=await call('batchPreview',d)
+ if(number!==seq)return
+ proposal={...d,paired:b.paired,count:b.count,bytes:b.n,target:qtarget,session:s.session}
+ $('quantity').textContent=num(b.count)+' Kopien · '+size(b.n)+' · '+num(b.groups)+(b.groups===1?' Gruppe':' Gruppen')
+ $('locked').textContent=d.ignorePairs?num(b.paired)+' ausgewählte Kopien mit möglichem Dateiverbund':num(b.protected)+' Dateien mit Verbund ausgelassen'
+ $('examples').replaceChildren()
+ for(let pair of b.examples){
+ add($('examples'),'p','Behalten · '+pair[1],'mint')
+ add($('examples'),'p',(del?'Löschen · ':'Verschieben · ')+pair[0])}
+ $('brun').disabled=$('bcsv').disabled=!b.count
+ $('brun').textContent=num(b.count)+(del?' direkt löschen':' in Quarantäne verschieben')
+}
+$('ignorePairs').onchange=$('operation').onchange=$('medium').onchange=$('rule').onchange=previewBatch
+$('bulk').onclick=async()=>{msg();$('operation').value='quarantine';showTarget(await call('qGet'));$('bdest').textContent='Ziel · '+qlabel();await previewBatch();$('batchDialog').showModal()}
+$('bcancel').onclick=()=>$('batchDialog').close()
+$('bcsv').onclick=async()=>{
+ const u=URL.createObjectURL(await call('batchCSV',proposal,true)),a=document.createElement('a')
+ a.href=u;a.download='Fozzys-Sammelaktion.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+$('brun').onclick=async()=>{
+ if(proposal.action==='deleteMedia'){
+ proposal.pairWarningAccepted=proposal.ignorePairs
+ proposal.confirmed=true
+ }
+ $('brun').disabled=true;$('batchDialog').close()
+ kind=4;pos=0;$('pause').disabled=false
+ await change('batchRun',proposal)
+}
+
+const table={view:'tree',base:'',filter:'all',page:0,sort:'n',desc:true}
+async function storage(R,rev){
+ const hint=add(R,'div','Speicherübersicht wird berechnet …','panel')
+ add(hint,'progress')
+ const r=await call('tree',table)
+ hint.remove()
+ if(rev!==revision)return
+ table.page=r.page
+ const row=add(R,'div','','row')
+ for(const [v,t] of [['tree','Ordner'],['files','Alle Dateien'],['groups','Duplikatgruppen']]){
+ let b=btn(row,t,()=>{table.view=v;table.page=0;render()});b.className=v===table.view?'active':''
+ }
+ add(row,'span','','grow')
+ const sel=add(row,'select');sel.setAttribute('aria-label','Medienfilter')
+ for(let [v,t] of [['all','Alle Medien'],['photo','Fotos'],['video','Videos']]){let o=add(sel,'option',t);o.value=v}
+ sel.value=table.filter;sel.onchange=()=>{table.filter=sel.value;table.page=0;render()}
+ btn(row,'Liste als CSV',async()=>{
+ const u=URL.createObjectURL(await call('treeCSV',table,true)),a=document.createElement('a')
+ a.href=u;a.download='Fozzys-Speicher.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)})
+ let line=add(R,'div','','row space')
+ function openDir(path){table.base=path;table.page=0;render()}
+ if(table.view==='tree'&&r.up)btn(line,'↑ Zurück',()=>openDir(r.up))
+ add(line,'span',(table.view==='tree'?r.base:s.root)+'  ·  '+size(r.total),'grow path')
+ add(line,'small',num(r.count)+' Einträge')
+ const wrap=add(R,'div','','list')
+ const t=add(wrap,'table'),hr=add(add(t,'thead'),'tr')
+ for(const [k,name] of [['name','Name'],['n','Größe'],['count','Dateien'],['dup','Duplikate'],['saved','Einsparpotenzial']]){
+ const th=add(hr,'th')
+ btn(th,name+(table.sort===k?(table.desc?' ↓':' ↑'):''),()=>{table.desc=table.sort===k?!table.desc:k!=='name';table.sort=k;table.page=0;render()})
+ }
+ const body=add(t,'tbody')
+ for(let f of r.rows){
+ let tr=add(body,'tr'),td=add(tr,'td')
+ if(f.folder)btn(td,'▸  '+f.name,()=>openDir(f.path)).className='filelink'
+ else{
+ add(td,'span',f.qt==='live'?'LIVE PHOTO  ':f.qt?'PRÜFEN  ':f.video?'VIDEO  ':'FOTO  ','badge')
+ if(f.group>=0)btn(td,f.name,()=>{pos=f.group;kind=0;render()}).className='filelink'
+ else add(td,'span',f.name).dataset.original='1'
+ if(table.view!=='tree')add(td,'div',f.parent,'muted')
+ }
+ td.title=f.path
+ const n=add(tr,'td',size(f.n))
+ add(n,'div','','meter').style.width=(100*f.n/r.maxn)+'%'
+ add(tr,'td',num(f.count))
+ add(tr,'td',num(f.dup),f.dup?'mint':'muted')
+ add(tr,'td',f.saved?size(f.saved):'–')
+ }
+ if(!r.count)add(R,'p','Keine passenden Medien.','muted')
+ if(r.count>80){
+ let foot=add(R,'div','','row space')
+ btn(foot,'← Zurück',()=>{table.page--;render()}).disabled=!r.page
+ add(foot,'span',(r.page+1)+' / '+Math.ceil(r.count/80))
+ btn(foot,'Weiter →',()=>{table.page++;render()}).disabled=(r.page+1)*80>=r.count}
+ add(R,'p','Spaltenkopf anklicken zum Sortieren. Ordner zählen zusätzliche Kopien im Teilbaum. Bei Dateien zeigt die Zahl alle weiteren identischen Exemplare im Scan. Grüne Dateinamen öffnen den Vergleich.','muted')
+}
+
+poll(true);setInterval(()=>{if(waiting&&!busy)poll()},850)
+let job={},page=0,mode=false,dirty=false,updating=false
+let allphotos=false
+const yearDefaults=['file','auto']
+function chooseMode(value){
+ yearDefaults[Number(allphotos)]=$('dateMode').value
+ allphotos=value
+ $('dateMode').value=yearDefaults[Number(value)]
+ $('settings').hidden=value;$('allnote').hidden=!value
+ $('moveTitle').textContent=value?'Alle Fotos & Videos nach Jahr verschieben':'Medien nach Jahr sortieren'
+ $('full').classList.toggle('active',value);$('custom').classList.toggle('active',!value)
+ $('plan').textContent=value?'Alle Fotos & Videos erfassen':'Vorschau erstellen'
+}
+$('full').onclick=()=>{chooseMode(true);changed()}
+$('custom').onclick=()=>{chooseMode(false);changed()}
+$('quick').onclick=async()=>{
+ if(waiting||busy)return msg('Bitte erst den Scan abschließen oder pausieren.')
+ const source=$('path').value.trim()||s.root||''
+ dirty=true
+ await $('switch').onclick()
+ if(source)$('va').value=source
+ $('byyear').checked=true;$('policy').value='normal';$('full').click()
+}
+function updatePolicy(){
+ const clean=$('policy').value!=='normal'
+ $('cleanHint').hidden=!clean
+ $('allnote').hidden=!allphotos||clean
+ $('unique').parentNode.hidden=clean
+ $('pairs').parentNode.hidden=clean
+ $('byyear').parentNode.hidden=$('policy').value==='prune'
+ $('plan').textContent=clean?'Ziel prüfen und Vorschau erstellen':allphotos?'Alle Fotos & Videos erfassen':'Vorschau erstellen'
+}
+const controls=['policy','dateMode','byyear','full','custom','va','vb','pa','pb','media','unique','pairs','encoded','plan']
+function changed(){updatePolicy();dirty=true;$('videoRates').hidden=true;$('vpath').textContent='';for(let id of ['vcount','vmoved','vlocked','verrors'])$(id).textContent='–';$('vresult').hidden=true;$('years').replaceChildren();$('vinfo').textContent='Neue Vorschau erforderlich'}
+for(let i of ['policy','dateMode','byyear','va','vb','media','unique','pairs','encoded'])$(i).oninput=changed
+for(let i of ['a','b'])$('p'+i).onclick=async()=>{let p=await call('pick');if(p){$('v'+i).value=p;changed()}}
+$('switch').onclick=async()=>{
+ if(waiting||busy)return msg('Bitte erst den Scan abschließen oder pausieren.')
+ msg();mode=!mode
+ $('quick').hidden=mode;$('photoscreen').hidden=mode;$('video').hidden=!mode
+ $('switch').textContent=mode?'← Duplikatsuche':'Nach Jahr sortieren →'
+ if(mode){
+ if(s.root&&s.root!==$('va').value){$('va').value=s.root;changed()}else if(!$('va').value)$('va').value=$('path').value
+ if(!dirty)await refreshVideo(true)
+ }else await poll(true)
+}
+$('plan').onclick=async()=>{
+ msg()
+ const clean=id=>$(id).value.trim().replace(/^"|"$/g,'')
+ if(!clean('va')||!clean('vb'))return msg('Bitte beide Ordner angeben.')
+ $('vinfo').textContent='Quelle öffnen …'
+ await call('videoPlan',{policy:$('policy').value,filedate:$('dateMode').value==='file',src:clean('va'),dst:clean('vb'),byyear:$('byyear').checked,allphotos,pairs:allphotos||$('pairs').checked,encoded:$('encoded').checked,kind:allphotos?'both':$('media').value,unique:!allphotos&&$('unique').checked})
+ dirty=false;page=0;await refreshVideo(true)
+}
+$('vstop').onclick=async()=>{await call('videoStop');$('vstop').disabled=true;$('vstop').textContent='Hält nach aktueller Datei an …'}
+let selecting=false
+function reflect(){
+ const v=job.state==='Vorschau'
+ $('tools').hidden=!v
+ $('vmove').disabled=selecting||!job.selected
+ $('marked').textContent=num(job.selected||0)+' ausgewählt · '+size(job.selectedSize||0)+(job.policy!=='normal'?' · '+num((job.selected||0)-(job.deleteCount||0))+' verschieben · '+num(job.deleteCount||0)+' endgültig löschen':'')
+}
+async function mark(action,flag,value){
+ if(selecting)return
+ selecting=true;reflect()
+ for(let el of document.querySelectorAll('#tools button,#vrows input,#prev,#next,#plan,#switch'))el.disabled=true
+ try{
+ job=await call('videoSelect',{id:job.id,revision:job.revision,action,flag,value})
+ await videoRows()
+ }finally{
+ selecting=false
+ for(let el of document.querySelectorAll('#tools button,#plan,#switch'))el.disabled=false
+ reflect()
+ }
+}
+for(let id of ['selectPlus','selectMinus'])$(id).onclick=()=>{
+ const [action,value]=$('scopeSelect').value.split('|')
+ mark(action,id==='selectPlus',action==='page'?page:value)
+}
+$('vmove').onclick=()=>{
+ if(dirty||job.state!=='Vorschau'||selecting||!job.selected)return
+ $('managerCount').textContent=$('marked').textContent
+ $('managerPaths').textContent='Von '+job.src+' → '+job.dst
+ $('managerHint').textContent=(job.pairs?'Gleichnamige Begleitdateien können getrennt werden. ':'')+'Die markierten Dateien verschwinden aus dem Quellordner. Prüfe deine Sicherung. Der Umzug kann nicht automatisch rückgängig gemacht werden.'
+ if(job.policy!=='normal')$('managerHint').textContent='Nur aus dem Quellordner löschen, nach erneutem Inhaltsvergleich mit dem Zielordner. Kein Papierkorb und keine Rückgängig-Funktion. Bei fehlender Kopie im Zielordner bleibt die Datei im Quellordner.'
+ $('okMove').textContent=job.deleteCount?num(job.selected-job.deleteCount)+' verschieben · '+num(job.deleteCount)+' endgültig löschen':'Auswahl jetzt verschieben'
+ $('okMove').className=job.deleteCount?'danger':'primary'
+ $('manager').showModal()
+}
+$('cancelMove').onclick=()=>$('manager').close()
+$('okMove').onclick=async()=>{
+ $('manager').close()
+ $('vmove').disabled=true;page=0
+ await call('videoMove',{id:job.id,revision:job.revision,deleteCount:job.deleteCount});await refreshVideo(true)
+}
+$('vexport').onclick=async()=>{
+ const u=URL.createObjectURL(await call('videoReport',{id:job.id},true)),a=document.createElement('a')
+ a.href=u;a.download='Fozzys-Sortierung.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+$('prev').onclick=()=>{page--;videoRows()}
+$('next').onclick=()=>{page++;videoRows()}
+async function videoRows(){
+ const r=await call('videoRows',{id:job.id,page})
+ $('pager').textContent=(page+1)+' / '+Math.max(1,Math.ceil(r.count/60))
+ $('prev').disabled=page===0;$('next').disabled=(page+1)*60>=r.count
+ $('vrows').replaceChildren()
+ for(let [idx,item] of r.rows.entries()){
+ const index=page*60+idx,id=job.id,revision=job.revision
+ let tr=add($('vrows'),'tr')
+ async function execute(action){
+ if(selecting||dirty||job.id!==id)return
+ selecting=true
+ $('video').inert=true
+ const status=tr.lastElementChild,old=status.firstChild.textContent
+ status.firstChild.textContent=action==='remove'?'Vergleiche Quellordner und Zielordner …':'Öffne Datei …'
+ try{
+ await call('videoPreview',{id,revision,index,action})
+ if(action==='remove')await refreshVideo(true)
+ else status.firstChild.textContent=old
+ }catch(e){status.firstChild.textContent=e.message}
+ finally{$('video').inert=false;selecting=false;reflect()}
+ }
+ const slot=add(tr,'td')
+ if(item.dst&&job.state==='Vorschau'){
+ const box=add(slot,'input')
+ box.type='checkbox';box.checked=item.selected!==false
+ box.setAttribute('aria-label',item.src)
+ box.onchange=()=>mark('row',box.checked,page*60+idx)
+ }
+ add(tr,'td',size(item.n),'muted').style.whiteSpace='nowrap'
+ for(let key of ['src','dst','reason','status']){
+ const preview=job.state==='Vorschau'
+ const link=preview&&((key==='src'&&item.sig&&!item.removed)||(key==='dst'&&item.match))
+ const value=(key==='dst'?item.match||item.dst:item[key])||'–'
+ const td=add(tr,'td','',key==='status'?(['Verschoben','Quelle gelöscht'].includes(item.status)?'mint':'warn'):'')
+ if(!link&&(key==='src'||key==='dst'))td.dataset.original='1'
+ if(link){
+ const a=add(td,'a',value);a.href='#'
+ a.title=key==='src'?'Quelle öffnen':'Zieldatei öffnen'
+ a.onclick=e=>{e.preventDefault();execute(key==='src'?'source':'target')}
+ }else add(td,'span',value)
+ if(key==='status'&&preview&&item.canRemove){
+ const b=add(td,'button','Quelle löschen','danger')
+ b.title='Nur diese Datei im Quellordner nach Bytevergleich endgültig löschen'
+ b.onclick=()=>execute('remove')
+ }
+ td.style='border-top:1px solid #334144;vertical-align:top;overflow-wrap:anywhere;padding:10px 8px 10px 0;font-size:13px;min-width:100px'
+ }}
+}
+async function refreshVideo(force){
+ let before=job.state
+ job=await call('videoStatus')
+ const active=['Suche','Vorschau läuft','Verschieben'].includes(job.state)
+ for(let id of [...controls,'switch'])$(id).disabled=active
+ if(force&&job.src){chooseMode(!!job.allphotos);$('policy').value=job.policy||'normal';$('dateMode').value=job.filedate?'file':'auto';updatePolicy();$('byyear').checked=job.byyear!==false;$('va').value=job.src;$('vb').value=job.dst}
+ if(force&&job.src&&!job.allphotos){$('pairs').checked=!!job.pairs;$('encoded').checked=!!job.encoded;$('media').value=job.kind;$('unique').checked=!!job.unique}
+ $('vinfo').textContent=job.state+(active?' · '+job.done+' / '+job.total:'')
+ if(active){
+ const target=job.stage==='Ziel durchsuchen und vergleichen'
+ $('vinfo').textContent=(job.stage||job.state)+' · '+(target?num(job.checked||0)+' Dateien im Zielordner geprüft':job.total?num(job.done)+' / '+num(job.total):num(job.seen||0)+' gefunden')
+ }
+ meters('video',job.rates,active)
+ $('vpath').textContent=job.state==='Fehler'?job.message:job.current||job.message
+ $('vprogress').hidden=$('vstop').hidden=!active
+ if(!job.total||job.stage==='Ziel durchsuchen und vergleichen'||job.stage==='Bestand aktualisieren')$('vprogress').removeAttribute('value')
+ else{$('vprogress').max=job.total||1;$('vprogress').value=job.done}
+ if(!active){$('vstop').disabled=false;$('vstop').textContent='Anhalten'}
+ let n=Object.values(job.years).reduce((a,b)=>a+b,0)
+ $('vcount').textContent=num(n)+' · '+size(job.size)
+ $('vmoved').textContent=job.moved+(job.deleted?' · '+job.deleted+' gelöscht':'');$('vlocked').textContent=job.skipped;$('verrors').textContent=job.errors
+ $('vresult').hidden=active||['Bereit','Fehler'].includes(job.state)
+ reflect()
+ if(job.state==='Vorschau'){
+ const select=$('scopeSelect');select.replaceChildren()
+ for(let [v,t] of [['all','Alle Seiten'],['page','Diese Seite'],...Object.keys(job.years).map(y=>['year|'+y,'Jahr · '+y]),...job.suffixes.map(e=>['suffix|'+e,'Dateityp · '+e])]){
+ let o=add(select,'option',t);o.value=v
+ }
+ }
+ $('overview').textContent=num(n)+' von '+num(job.found||0)+' Dateien eingeplant · Alle Vorschauseiten zusammen'+(job.qtCount?' · '+job.qtCount+' ausgeschlossene Clips':'')+(job.conflicts?' · '+job.conflicts+' Zielpfade belegt':'')+(job.errors?' · Bitte Fehler in der Liste prüfen.':'')
+ $('overview').className=job.errors?'space warn':'space mint'
+
+ if(force||before!==job.state){
+ $('years').replaceChildren()
+ for(let [year,count] of Object.entries(job.years))add($('years'),'b',year+' · '+count,'panel')
+ if(!$('vresult').hidden)await videoRows()
+ }
+}
+setInterval(async()=>{if(mode&&!updating&&!dirty&&$('switch').disabled){updating=true;try{await refreshVideo(false)}finally{updating=false}}},650)
+call('videoStatus').then(v=>{if(v.state!=='Bereit'&&v.state!=='Fehler'&&!mode)$('switch').click()})
+/*preferences*/
+</script></html>

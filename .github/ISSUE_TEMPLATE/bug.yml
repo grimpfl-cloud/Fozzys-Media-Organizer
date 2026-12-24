@@ -1,0 +1,26 @@
+name: Bug report / Fehler melden
+description: Describe a reproducible problem without personal data.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use test copies only. Never upload family media, private paths or databases. See SECURITY.md for sensitive issues."
+  - type: input
+    id: version
+    attributes:
+      label: App version, Windows version, local disk or NAS
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps / Schritte
+      description: Include the selected action and protection settings.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result / Erwartet und beobachtet
+    validations:
+      required: true

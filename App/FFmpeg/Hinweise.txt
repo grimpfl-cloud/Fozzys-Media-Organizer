@@ -1,0 +1,5 @@
+FFmpeg 9.0.2 essentials x64, unveränderte ausführbare Datei von Gyan (GPL v3).
+Paketquelle: https://pypi.org/project/imageio-ffmpeg/0.8.2/
+Build und Quellenhinweise: https://www.gyan.dev/ffmpeg/builds/
+Quellcode: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz
+Build-Konfiguration siehe ffmpeg.exe -buildconf

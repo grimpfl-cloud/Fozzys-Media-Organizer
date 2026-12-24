@@ -1,0 +1,55 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fozzys Media Organizer · Handbuch</title><style>body{margin:36px auto;padding:0 24px;max-width:920px;font:17px/1.6 "Segoe UI",sans-serif;color:#14243a}header{display:flex;align-items:center;gap:14px;font-weight:bold}h1,h2{line-height:1.2}h2{margin-top:42px}a{color:#08665b}img{max-width:100%;border-radius:14px}td,th{padding:12px;border:1px solid #d5dadf;text-align:left}table{border-collapse:collapse}code{overflow-wrap:anywhere}@media print{img{max-height:70vh}}</style><header><img src="logo.svg" width="50" alt="">Fozzys Media Organizer <a href="Handbuch.html">DE</a> <a href="Guide.html">EN</a></header><h1>Handbuch · 3.1 Beta</h1>
+<h2>Installation und Wechsel von Version 3.0</h2>
+<p>Das Windows-Paket auf dem PC vollständig entpacken, etwa unter <code>C:\Programme-Portable\Fozzys-3.1</code>. Für das Programm und seine lokalen Daten einen beschreibbaren Ordner wählen. Die Fotos können auf dem NAS bleiben. Die <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 Runtime</a> muss vorhanden sein. Das Programm benötigt keine separate Python-Installation.</p>
+<p>Version 3.0 schließen. Für einen unabhängigen Probelauf das neue Programm ohne alte Daten starten. Für die spätere Übernahme zuerst alle Versionen schließen, den bisherigen Ordner <code>Daten</code> sichern und als Ganzes in einen frisch entpackten Programmordner kopieren. Der Quarantäneverlauf verweist auf reale Dateien. Die alte und neue Datenbank anschließend nicht abwechselnd für dieselbe Quarantäne verwenden. Im Testbetrieb einen eigenen Quarantäneordner wählen.</p>
+<p><img alt="Startseite" src="home.png" /></p>
+<h2>1. Einen überschaubaren Test anlegen</h2>
+<p>Lege zwei Ordner mit Testkopien an. Kopiere eine Aufnahme unter anderem Namen aus dem Quellordner in den Zielordner. Lege ein weiteres Foto nur im Quellordner ab. Speichere in beiden Ordnern außerdem je eine unterschiedliche Aufnahme unter demselben Namen. Beende für den Test parallele Schreibvorgänge am Testordner.</p>
+<p>Unter <strong>Ordner wählen</strong> kannst du lokale Ordner, verbundene Laufwerke oder einen UNC-Pfad wie <code>\\DiskStation\photo\Test</code> verwenden. Unterordner werden einbezogen. Der Zugriff läuft über dein Windows-Konto. Falls die Freigabe nicht erreichbar ist, öffne sie zuerst im Explorer.</p>
+<h2>2. Duplikate vergleichen</h2>
+<p><strong>Scan starten</strong> durchsucht den Ordner. <strong>Ohne Cache prüfen</strong> erzwingt eine erneute Berechnung statt der bisherigen Ergebnisse für Pfad, Größe und Änderungszeit. Die Statuszeile zeigt die aktuelle Phase. Die Statistik lässt sich später wieder öffnen.</p>
+<p><img alt="Vergleich" src="compare.png" /></p>
+<ul>
+<li><strong>Identisch</strong> gruppiert Dateien nach Größe und Inhaltsprüfsumme. Beim Löschen vergleicht die App die Daten erneut. Vor- und Zurückblättern wechselt die Gruppe.</li>
+<li><strong>Ähnlich</strong> zeigt optische Vorschläge. Eine ähnliche Aufnahme kann ein Einzelstück sein. Nutze bei Unsicherheit die Quarantäne.</li>
+<li>Der Papierkorb über Bild oder Videovorschau verschiebt die Datei in Quarantäne. Der runde Pfeil stellt sie wieder her. Bei Videos lässt sich das Vorschaubild wechseln.</li>
+<li><strong>Speicher</strong> zeigt Ordner, Dateien und Duplikatgruppen. Klicke auf einen Spaltenkopf für die Sortierung. Ein grüner Dateiname öffnet den Vergleich. Die Größenangabe ist eine Schätzung, RAID und Snapshots können den real frei werdenden Platz ändern.</li>
+<li><strong>Sammelaktion öffnen</strong> bestimmt, welche Kopie erhalten bleibt. Prüfe Beispiele und CSV. Die Auswahl gilt für sämtliche Gruppen des Scans. Direktes Löschen erfolgt ohne weiteren Dialog.</li>
+</ul>
+<h2>3. Quarantäne verwalten</h2>
+<p>Über <strong>Quarantäneordner</strong> einen zentralen Zielordner außerhalb der Quelle wählen oder die Ablage je Quellordner beibehalten. Die zentrale Ablage übernimmt Laufwerk bzw. Server, Freigabe und Unterordner. Bei einem Konflikt entstehen nummerierte Ausweichordner. Die Originaldatei behält Namen und Endung.</p>
+<p>Unter <strong>Quarantäne</strong> die Vorschau öffnen und einzelne Dateien oder eine Sammelaktion zurückholen. Ein belegter Ursprungspfad wird nicht überschrieben. <strong>Quarantäne löschen</strong> betrifft nach Bestätigung alle im Verlauf erfassten gesicherten Dateien, auch aus früheren Quarantäneordnern. Eine manuell aussortierte Aufnahme kann die einzige Kopie sein. Der Ordner wird nicht pauschal geleert.</p>
+<h2>4. Quelle und Archiv abgleichen</h2>
+<p><strong>Nach Jahr sortieren → Eigene Auswahl</strong> öffnen. Quellordner und Zielordner angeben. Unter <strong>Jahr</strong> ist <strong>Dateidatum</strong> vorausgewählt. Für die Priorisierung der Aufnahme wähle <strong>Automatisch · Aufnahme bevorzugen</strong>. Für unabhängige Videos <strong>Nur Videos</strong> wählen. <strong>Ein Exemplar pro Inhalt · Ziel abgleichen</strong> findet umbenannte Kopien auch in anderen Unterordnern des Zielordners. Der Abgleich kann auf dem NAS länger dauern.</p>
+<p><img alt="Englische Vorschau mit den beiden verlinkten Dateien" src="preview.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Auswahl</th>
+<th>Wirkung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verschieben</td>
+<td>Verschiebt geplante Dateien. Mit Zielabgleich bleiben vorhandene Kopien im Quellordner.</td>
+</tr>
+<tr>
+<td>Fehlende verschieben &amp; Duplikate im Quellordner löschen</td>
+<td>Verschiebt fehlende Dateien und entfernt überzählige Kopien erst nach erfolgreichem Vergleich mit dem Zielordner.</td>
+</tr>
+<tr>
+<td>Nur bereits im Zielordner vorhandene Kopien aus dem Quellordner löschen</td>
+<td>Behält im Quellordner alles, wofür im Zielordner kein identisches Gegenstück vorhanden ist.</td>
+</tr>
+</tbody>
+</table>
+<p>Unterstrichene Pfade öffnen Quelle und vorhandenes Ziel im Windows-Standardprogramm. Ein geplanter Pfad ohne Datei ist reiner Text. <strong>Quelle löschen</strong> führt die Einzelaktion sofort aus, unabhängig vom Auswahlhäkchen. Bei einem Namenskonflikt mit anderem Inhalt bleibt die Quelle erhalten. Ein erfolgreich verschobenes Exemplar muss im Ziel liegen, bevor davon abhängige zusätzliche Kopien entfernt werden können.</p>
+<p><strong>Jahresordner vor die Originalstruktur setzen</strong> macht aus <code>Quellordner\Urlaub\Bild.jpg</code> beispielsweise <code>Zielordner\2022\Urlaub\Bild.jpg</code>. Die Vorschau nennt die Datumsquelle. Im Automatikmodus haben Aufnahmeinformationen Vorrang. Je nach Format folgen Dateiname, weitere Zeitangaben und Dateidatum. Bei unklarer Zuordnung die Vorschau prüfen. Bei <strong>Dateidatum</strong> können frühere Kopieraktionen das Jahr beeinflussen.</p>
+<p>Beim Verschieben werden keine Medien neu kodiert. Bei Laufwerkswechsel werden die Bytes geprüft und Erstellungs- und Änderungszeit unter Windows übernommen. Rechte, alternative Datenströme und externe Albumzuordnungen sind nicht Teil dieser Zusage. Bei einem Abbruch können beide Kopien vorhanden sein. Prüfe Hinweise und Protokoll vor einem erneuten Lauf.</p>
+<h2>5. Live Photos</h2>
+<p>Erkannte Paare und verdächtige Bewegungsteile bleiben ausgeblendet. Die App prüft unter anderem Apple-Metadaten, doppelte Endungen und gleichnamige Begleitbilder. Ein gleichnamiges unabhängiges Video kann dadurch ausgelassen werden. Wenn ein Export alle Kennzeichen entfernt und kein zugehöriges Foto erkennbar ist, kann der Clip als normales Video erscheinen. Kurze Dauer allein ist kein Ausschlussgrund.</p>
+<h2>6. Sprache und Aktualisierung</h2>
+<p>Oben rechts zwischen DE und EN wechseln. Technische Meldungen, einige Statusangaben und CSV-Berichte können auf Deutsch bleiben.</p>
+<p><img alt="Optionale Updates" src="updates.png" /></p>
+<p>Automatische Updates sind anfangs ausgeschaltet. Nur ein vertrauenswürdiges öffentliches GitHub-Projekt im Format <code>Inhaber/Projekt</code> eintragen. <strong>Jetzt prüfen</strong> speichert diese Einstellung und prüft auf neuere Pakete einschließlich Betas. Die Option zur automatischen Prüfung lädt beim Start passende ZIP-Dateien herunter. Die App vergleicht Größe und SHA-256 mit den Angaben bei GitHub. Das ersetzt keine Herausgebersignatur. Unter <code>Daten\Updates</code> liegt die neue Version zum separaten Entpacken. Diese lokale Beta enthält kein vorbelegtes GitHub-Projekt.</p></html>
