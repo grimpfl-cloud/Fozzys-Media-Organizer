@@ -1,6 +1,6 @@
-# Handbuch · 3.1 Beta
+# Handbuch · 3.2 Beta 1
 
-**Keine EXE im Download?** Die [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) enthält auf GitHub nur den Quellcode. Mit der [Windows-Anleitung](INSTALL.md) erstellst du daraus die portable App.
+[Windows und CachyOS installieren](INSTALL.md)
 
 ## Installation und Wechsel von Version 3.0
 
@@ -60,6 +60,6 @@ Erkannte Paare und verdächtige Bewegungsteile bleiben ausgeblendet. Die App pr�
 
 Oben rechts zwischen DE und EN wechseln. Technische Meldungen, einige Statusangaben und CSV-Berichte können auf Deutsch bleiben.
 
-![Optionale Updates](updates.png)
 
-Automatische Updates sind anfangs ausgeschaltet. Nur ein vertrauenswürdiges öffentliches GitHub-Projekt im Format `Inhaber/Projekt` eintragen. **Jetzt prüfen** speichert diese Einstellung und prüft auf neuere Pakete einschließlich Betas. Die Option zur automatischen Prüfung lädt beim Start passende ZIP-Dateien herunter. Die App vergleicht Größe und SHA-256 mit den Angaben bei GitHub. Das ersetzt keine Herausgebersignatur. Unter `Daten\Updates` liegt die neue Version zum separaten Entpacken. Diese lokale Beta enthält kein vorbelegtes GitHub-Projekt.
+
+Das offizielle GitHub-Projekt ist fest hinterlegt. Wähle **Stabil** oder **Stabil + Beta**. **Jetzt prüfen** zeigt Version, Größe und Änderungen. Die optionale Prüfung beim Start ist anfangs aus. Erst **Herunterladen** speichert das Paket nach Größen- und SHA-256-Prüfung im Unterordner `Updates` des Datenordners. Folge der [Installation](INSTALL.md) für dein System.

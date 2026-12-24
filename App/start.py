@@ -11,6 +11,7 @@ lock=threading.Lock()
 token=secrets.token_urlsafe(30)
 closing=False
 pick=None
+shutdown=None
 def report():
     out=io.StringIO()
     w=csv.writer(out,delimiter=';')
@@ -23,7 +24,7 @@ def report():
                 w.writerow([kind,i,safe(x['p']),x['n'],m.get('w',''),m.get('h',''),safe(m.get('date','')),m.get('gps',''),x.get('reason','')])
     return out.getvalue().encode('utf-8-sig')
 def api(a,d):
-    global scan,job
+    global scan,job,closing
     if a=='language':
         if d.get('value') not in ('de','en'):raise ValueError('Language')
         with cleaner.db() as c:c.execute("INSERT OR REPLACE INTO settings VALUES('language',?)",(d['value'],))
@@ -32,7 +33,7 @@ def api(a,d):
         import updates
         if a=='updateSettings':return updates.settings()
         if a=='updateSave':return updates.save(d)
-        return updates.check(bool(d.get('automatic')))
+        return updates.check(bool(d.get('automatic')),d.get('download'))
     if a=='videoStatus':
         current=job
         state=dict(current.s,rates=current.rates.snapshot())
@@ -55,6 +56,10 @@ def api(a,d):
         if closing: raise ValueError("Fenster wird geschlossen.")
         if job.running(): raise ValueError('Medienauftrag läuft noch.')
         if scan.status['phase'] not in ['Fertig','Bereit','Pausiert','Fehler']: raise ValueError('Scan läuft noch.')
+        if a=='quit' and os.name=='posix' and callable(shutdown):
+            closing=True
+            shutdown()
+            return True
         if a=='rules':return bundles.settings()
         if a=='setRules':
             saved=bundles.settings(d['rules'])
@@ -197,6 +202,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=host or self.path!='/'+token: return self.answer(False,code=403)
         html=Path(__file__).with_name('ui.html').read_text('utf8')
+        if os.name=='posix':
+            html=html.replace('id="exitLinux" hidden','id="exitLinux"').replace('&#92;&#92;DiskStation&#92;photo','/mnt/NAS/photo')
         for script in ('lang','preferences'):
             html=html.replace('/*'+script+'*/',Path(__file__).with_name(script+'.js').read_text('utf8'))
         with cleaner.db() as c:row=c.execute("SELECT value FROM settings WHERE name='language'").fetchone()

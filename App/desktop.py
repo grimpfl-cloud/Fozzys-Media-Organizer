@@ -11,7 +11,7 @@ native=ct.WinDLL('Fozzys Media Organizer.exe',handle=kernel.GetModuleHandleW(Non
 msg=ct.windll.user32.MessageBoxW
 msg.argtypes=[ct.c_void_p,ct.c_wchar_p,ct.c_wchar_p,ct.c_uint]
 def tell(text,mode=16):
-    return msg(None,text,'Fozzys Media Organizer 3.1 Beta – Portable',mode)
+    return msg(None,text,'Fozzys Media Organizer 3.2 Beta – Portable',mode)
 def migrate(old,db):
     if db.exists() or not old.is_file():return
     if tell('Verlauf der früheren Version gefunden. Einstellungen, Scan-Index und Quarantäneverlauf in den portablen Ordner kopieren?\n\n'+str(old)+'\n\nDie alte Datenbank bleibt erhalten. Medien werden nicht verschoben. Bei Nein beginnt diese Version mit einem leeren Verlauf.',36)!=6:return

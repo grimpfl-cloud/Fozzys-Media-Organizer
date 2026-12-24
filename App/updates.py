@@ -1,9 +1,11 @@
-"""Opt-in GitHub Releases client. Stage a verified ZIP, never execute a download."""
+"""Opt-in GitHub Releases client. Stage a verified package, never execute a download."""
 import hashlib, json, os, re, threading, urllib.request, urllib.parse, tempfile
 from pathlib import Path
 APP=Path(__file__).resolve().parent
-DATA=APP.parent/'Daten'
-CURRENT='3.1.0-beta.2'
+DATA=APP.parent/'Daten' if os.name=='nt' else Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')/'fozzys-media-organizer'
+REPO='grimpfl-cloud/Fozzys-Media-Organizer'
+SUFFIX='Windows-x64.zip' if os.name=='nt' else 'Linux-x86_64.flatpak'
+CURRENT='3.2.0-beta.1'
 LIMIT=350*1024**2
 gate=threading.Lock()
 def version(tag):
@@ -16,16 +18,17 @@ def repository(value):
     return value
 def settings():
     p=DATA/'updates.json'
-    if p.exists():return json.loads(p.read_text('utf8'))
-    f=APP/'repository.txt'
-    return dict(repo=f.read_text('utf8').strip() if f.exists() else '',auto=False)
+    try:cfg=json.loads(p.read_text('utf8'))
+    except (OSError,ValueError):cfg={}
+    if not isinstance(cfg,dict):cfg={}
+    return dict(repo=REPO,auto=cfg.get('auto') is True,channel='stable' if cfg.get('channel')=='stable' else 'beta',installed=CURRENT)
 def save(d):
-    repo=d['repo'].strip()
-    if repo or d['auto']:repository(repo)
+    channel=d.get('channel','beta')
+    if channel not in ('stable','beta'):raise ValueError('Update channel')
     with gate:
-        DATA.mkdir(exist_ok=True)
+        DATA.mkdir(parents=True,exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=DATA,delete=False,mode='w') as f:
-            json.dump(dict(repo=repo,auto=d['auto'] is True),f)
+            json.dump(dict(channel=channel,auto=d['auto'] is True),f)
         os.replace(f.name,DATA/'updates.json')
     return True
 class Redirect(urllib.request.HTTPRedirectHandler):
@@ -35,30 +38,34 @@ class Redirect(urllib.request.HTTPRedirectHandler):
             raise ValueError('Update redirect blocked')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 def fetch(url):
-    return urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={'User-Agent':'Fozzys-Media-Organizer/3.1'}),timeout=20)
-def check(automatic=False):
+    return urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={'User-Agent':'Fozzys-Media-Organizer/3.2'}),timeout=20)
+def check(automatic=False,download=None):
     with gate:
         cfg=settings()
         if automatic and not cfg['auto']:return {}
-        repo=repository(cfg['repo'])
+        repo=REPO
+        if automatic and download is not None:raise ValueError('Manual download only')
         with fetch('https://api.github.com/repos/'+repo+'/releases?per_page=30') as f:
             releases=json.loads(f.read(4*1024**2))
         for rel in sorted(releases,key=lambda x:version(x['tag_name']),reverse=True):
             tag=rel['tag_name']
             if rel['draft'] or version(tag)<=version(CURRENT):continue
+            if cfg['channel']=='stable' and (rel.get('prerelease') or '-beta.' in tag):continue
+            if download is not None and tag!=download:continue
             for asset in rel['assets']:
-                name='Fozzys-Media-Organizer-'+tag.lstrip('v')+'-Windows-x64.zip'
+                name='Fozzys-Media-Organizer-'+tag.lstrip('v')+'-'+SUFFIX
                 if asset['name']!=name:continue
                 digest=asset.get('digest') or ''
                 if not re.fullmatch('sha256:[a-f0-9]{64}',digest) or not 0<asset['size']<=LIMIT:
                     raise ValueError('Missing SHA-256 or invalid package size')
+                if download is None:return dict(tag=tag,notes=(rel.get('body') or '')[:8000],size=asset['size'])
                 folder=DATA/'Updates'
                 folder.mkdir(parents=True,exist_ok=True)
                 dest=folder/name
                 if dest.exists():
                     with dest.open('rb') as current:actual=hashlib.file_digest(current,'sha256').hexdigest()
                     if dest.stat().st_size!=asset['size'] or actual!=digest[7:]:
-                        raise ValueError('Update ZIP conflict')
+                        raise ValueError('Update file conflict')
                     return dict(tag=tag,path=str(dest))
                 url='https://github.com/'+repo+'/releases/download/'+tag+'/'+name
                 tmp=None
@@ -75,4 +82,5 @@ def check(automatic=False):
                     return dict(tag=tag,path=str(dest))
                 finally:
                     if tmp:tmp.unlink(missing_ok=True)
+        if download is not None:raise ValueError('Release unavailable')
         return dict(tag='')

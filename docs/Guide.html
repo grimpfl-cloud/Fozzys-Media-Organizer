@@ -1,14 +1,14 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fozzys Media Organizer · Guide</title><style>body{margin:36px auto;padding:0 24px;max-width:920px;font:17px/1.6 "Segoe UI",sans-serif;color:#14243a}header{display:flex;align-items:center;gap:14px;font-weight:bold}h1,h2{line-height:1.2}h2{margin-top:42px}a{color:#08665b}img{max-width:100%;border-radius:14px}td,th{padding:12px;border:1px solid #d5dadf;text-align:left}table{border-collapse:collapse}code{overflow-wrap:anywhere}@media print{img{max-height:70vh}}</style><header><img src="logo.svg" width="50" alt="">Fozzys Media Organizer <a href="Handbuch.html">DE</a> <a href="Guide.html">EN</a></header><h1>Fozzys Media Organizer · 3.1 Beta</h1>
-<p><strong>No EXE in the download?</strong> <a href="https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2">Beta 2</a> is a source release. Follow the <a href="INSTALL.html#english">Windows build instructions</a> to create the portable app.</p>
-<h2>Set up</h2>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Fozzys Media Organizer · Guide</title><style>body{margin:36px auto;padding:0 24px;max-width:920px;font:17px/1.6 "Segoe UI",sans-serif;color:#14243a}header{display:flex;align-items:center;gap:14px;font-weight:bold}h1,h2{line-height:1.2}h2{margin-top:42px}a{color:#08665b}img{max-width:100%;border-radius:14px}td,th{padding:12px;border:1px solid #d5dadf;text-align:left}table{border-collapse:collapse}code{overflow-wrap:anywhere}@media print{img{max-height:70vh}}</style><header><img src="logo.svg" width="50" alt="">Fozzys Media Organizer <a href="Handbuch.html">DE</a> <a href="Guide.html">EN</a></header><h1 id="fozzys-media-organizer-32-beta-1">Fozzys Media Organizer · 3.2 Beta 1</h1>
+<p><a href="INSTALL.html#english">Windows and CachyOS installation</a></p>
+<h2 id="set-up">Set up</h2>
 <p>Extract the entire Windows x64 ZIP to a writable folder. Launch <strong>Fozzys Media Organizer.exe</strong>. Microsoft Edge WebView2 Runtime must be installed. Choose <strong>EN</strong> at the top. Some diagnostics and CSV exports remain in German.</p>
 <p><img alt="Home screen in German" src="home.png" /></p>
 <p>Start with copies in two test folders. Put a renamed duplicate in the destination folder, one unique file in the source folder and two different files with the same name in both folders. Close applications writing to these folders. To migrate later, close both versions, back up the old Daten folder and copy it to a fresh extraction. Older quarantine records refer to real files. Avoid managing the same quarantine from two separate databases.</p>
-<h2>Scan and review</h2>
+<h2 id="scan-and-review">Scan and review</h2>
 <p>Use <strong>Choose folder → Start scan</strong>. Subfolders are included. Network shares use your Windows permissions. Enable similar-photo suggestions before scanning if desired. Skip cache forces a fresh comparison. Open Statistics after a job to review rates.</p>
 <p><img alt="Comparison using generated test pictures" src="compare.png" /></p>
 <p>Identical files are grouped by size and content digest. Use the bin to move a file to quarantine and the round arrow to restore it. Similar photos can be unique. Check them individually. Storage lets you sort files and folders by size and duplicate count. A central quarantine mirrors original paths and uses numbered folders for conflicts. Restore never overwrites an occupied path. Empty quarantine permanently removes verified entries across all recorded locations after confirmation.</p>
-<h2>Reorganize an archive</h2>
+<h2 id="reorganize-an-archive">Reorganize an archive</h2>
 <p><img alt="Year sorting and preview" src="preview.png" /></p>
 <p>Open <strong>Sort by year → Custom selection</strong>. Select the source and destination folders. Custom selection defaults to <strong>File date</strong>. The full move defaults to <strong>Automatic</strong>. Select Videos only for standalone videos. Enable destination comparison to find existing copies under different names. Underlined paths open the existing files for comparison.</p>
 <ul>
@@ -18,6 +18,5 @@
 <li>Delete source acts on that row immediately, regardless of its checkbox. It bypasses the Recycle Bin. Always verify your separate backup first.</li>
 </ul>
 <p>In automatic mode the year comes from capture metadata when available. Inspect filename and filesystem fallbacks in the preview. Media bytes are preserved. Filesystem permissions, alternate streams and external album relationships are outside this guarantee. Detected Live Photos are hidden. Unrelated files with a shared base name may be excluded. Stripped, orphaned clips may be indistinguishable from normal videos.</p>
-<h2>Optional updates</h2>
-<p><img alt="Updates" src="updates.png" /></p>
-<p>Set a trusted public GitHub repository under Updates. Checks are off by default. Check now saves the setting and queries releases. Automatic mode checks at startup, includes betas and downloads matching packages to Daten/Updates. The app checks size and SHA-256 against GitHub metadata. It never runs the ZIP. Install by extracting separately. A digest is not a publisher signature.</p></html>
+<h2 id="optional-updates">Optional updates</h2>
+<p>Updates uses the official GitHub project. Choose Stable or Stable + Beta. Startup checks are optional and off by default. Check now shows release notes and size. Download verifies the package size and SHA-256 before saving to the Updates subdirectory. Install manually using the <a href="INSTALL.html#english">instructions</a>.</p>

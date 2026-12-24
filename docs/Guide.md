@@ -1,6 +1,6 @@
-# Fozzys Media Organizer · 3.1 Beta
+# Fozzys Media Organizer · 3.2 Beta 1
 
-**No EXE in the download?** [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) is a source release. Follow the [Windows build instructions](INSTALL.md#english) to create the portable app.
+[Windows and CachyOS installation](INSTALL.md#english)
 
 ## Set up
 
@@ -33,6 +33,6 @@ In automatic mode the year comes from capture metadata when available. Inspect f
 
 ## Optional updates
 
-![Updates](updates.png)
 
-Set a trusted public GitHub repository under Updates. Checks are off by default. Check now saves the setting and queries releases. Automatic mode checks at startup, includes betas and downloads matching packages to Daten/Updates. The app checks size and SHA-256 against GitHub metadata. It never runs the ZIP. Install by extracting separately. A digest is not a publisher signature.
+
+Updates uses the official GitHub project. Choose Stable or Stable + Beta. Startup checks are optional and off by default. Check now shows release notes and size. Download verifies the package size and SHA-256 before saving to the Updates subdirectory. Install manually using the [instructions](INSTALL.md#english).

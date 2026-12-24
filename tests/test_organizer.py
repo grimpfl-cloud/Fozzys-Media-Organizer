@@ -123,18 +123,33 @@ class TestOrganizer(unittest.TestCase):
         with patch.object(updates,'fetch') as f:
             self.assertEqual(updates.check(True),{})
             f.assert_not_called()
+    def test_channel(self):
+        for channel in ('stable','beta'):
+            updates.save(dict(repo='sample/other',channel=channel,auto=True))
+            self.assertEqual(updates.settings()['repo'],updates.REPO)
+            name='Fozzys-Media-Organizer-3.2.0-beta.2-'+updates.SUFFIX
+            feed=[dict(tag_name='v3.2.0-beta.2',draft=False,prerelease=True,body='notes',
+                       assets=[dict(name=name,size=3,digest='sha256:'+'1'*64)])]
+            with patch.object(updates,'fetch',return_value=io.BytesIO(json.dumps(feed).encode())) as f:
+                result=updates.check(True)
+                self.assertEqual(result.get('notes'),'notes' if channel=='beta' else None)
+                self.assertEqual(f.call_count,1)
+                self.assertFalse((updates.DATA/'Updates').exists())
+    def test_auto_cannot_download(self):
+        updates.save(dict(auto=True))
+        with self.assertRaises(ValueError):updates.check(True,'v3.2.0')
     def test_invalid_repo(self):
         with self.assertRaises(ValueError):updates.repository('owner/repo/../../other')
     def test_update_digest(self):
         updates.save(dict(repo='sample/organizer',auto=True))
-        name='Fozzys-Media-Organizer-3.1.0-Windows-x64.zip'
+        name='Fozzys-Media-Organizer-3.2.0-'+updates.SUFFIX
         for data in [b'bad',b'zip']:
-            info=[dict(tag_name='v3.1.0',draft=False,assets=[dict(name=name,size=3,digest='sha256:'+hashlib.sha256(b'zip').hexdigest())])]
+            info=[dict(tag_name='v3.2.0',draft=False,assets=[dict(name=name,size=3,digest='sha256:'+hashlib.sha256(b'zip').hexdigest())])]
             with patch.object(updates,'fetch',side_effect=[io.BytesIO(json.dumps(info).encode()),io.BytesIO(data)]):
                 if data==b'bad':
-                    with self.assertRaises(ValueError):updates.check(True)
+                    with self.assertRaises(ValueError):updates.check(download="v3.2.0")
                     self.assertFalse((updates.DATA/'Updates'/name).exists())
-                else:self.assertEqual(Path(updates.check(True)['path']).read_bytes(),data)
+                else:self.assertEqual(Path(updates.check(download="v3.2.0")['path']).read_bytes(),data)
     def test_path_escape(self):
         with self.assertRaises(ValueError):videos.separate(self.a,self.a)
         with self.assertRaises(ValueError):videos.separate(self.a,self.a.parent)

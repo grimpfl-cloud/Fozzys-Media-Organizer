@@ -65,11 +65,13 @@ html[lang=en] .imageBox.held:after{content:"In quarantine"}
 <circle cx="32" cy="33" r="13" fill="#162435" stroke="#fff2df" stroke-width="2.5"/>
 <circle cx="32" cy="33" r="7" fill="#67dfce"/><circle cx="35" cy="30" r="3" fill="#fff"/>
 <path d="M27 48H37L32 53Z" fill="#192943"/></svg>
-<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.1 BETA 2</small><span class="grow"></span>
-<button id="switch">Nach Jahr sortieren →</button><button id="options">Updates</button><select id="language" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div></header>
-<dialog id="prefs"><h2>Updates</h2><p id="uHint"></p><label>GitHub Repository<br><input type="text" id="repo" placeholder="Owner/Repository" style="width:100%"></label>
+<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.2 BETA 1</small><span class="grow"></span>
+<button id="switch">Nach Jahr sortieren →</button><button id="options">Updates</button><button id="exitLinux" hidden>Beenden</button><select id="language" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div></header>
+<dialog id="prefs"><h2>Updates</h2><p id="uHint"></p><label>GitHub Repository<br><input type="text" id="repo" readonly style="width:100%"></label>
+<p><b id="installed"></b> · <select id="channel"><option value="stable">Stabil</option><option value="beta">Stabil + Beta</option></select></p>
+<pre id="notes" style="white-space:pre-wrap;max-height:23vh;overflow:auto"></pre>
 <p><label><input id="autoUpdate" type="checkbox"><span id="uLabel"></span></label></p>
-<div class="row"><button id="uClose">Schließen</button><button id="uSave">Speichern</button><button id="uCheck" class="primary">Jetzt prüfen</button></div><p class="path mint" id="uState" role="status"></p></dialog>
+<div class="row"><button id="uClose">Schließen</button><button id="uSave">Speichern</button><button id="uCheck" class="primary">Jetzt prüfen</button><button id="uDownload" hidden>Herunterladen</button></div><p class="path mint" id="uState" role="status"></p></dialog>
 <main><div id="notice"></div><section id="video" hidden>
 <h1 id="moveTitle">Medien nach Jahr sortieren</h1>
 <div class="row" style="margin-bottom:15px"><button id="full">Alle Fotos &amp; Videos nach Jahr verschieben</button><button id="custom" class="active">Eigene Auswahl</button></div>
@@ -104,7 +106,7 @@ html[lang=en] .imageBox.held:after{content:"In quarantine"}
 <p id="managerHint" class="warn"></p>
 <div class="row"><button id="cancelMove">Abbrechen</button><button class="primary" id="okMove">Auswahl jetzt verschieben</button></div></dialog>
 <div class="row space"><button id="vexport">CSV exportieren ↓</button><span class="grow"></span><button id="prev">←</button><span id="pager"></span><button id="next">→</button></div>
-<p class="muted">Unterstrichene Pfade öffnen die Datei in Windows. Geplante Ziele sind reiner Text. <strong class="warn">„Quelle löschen“ entfernt die Datei aus dem Quellordner sofort nach dem Inhaltsvergleich. Kein Papierkorb.</strong></p>
+<p class="muted">Unterstrichene Pfade öffnen die Datei im Standardprogramm. Geplante Ziele sind reiner Text. <strong class="warn">„Quelle löschen“ entfernt die Datei aus dem Quellordner sofort nach dem Inhaltsvergleich. Kein Papierkorb.</strong></p>
 <div style="overflow:auto"><table style="width:100%;text-align:left;border-collapse:collapse"><thead><tr><th>Wahl</th><th>Größe</th><th>Quellordner</th><th>Zielordner</th><th>Jahr aus</th><th>Status</th></tr></thead><tbody id="vrows"></tbody></table></div>
 </div></section>
 <section id="photoscreen"><div class="row hero"><div class="grow"><small class="kicker">MEDIENBIBLIOTHEK</small><h1>Fotos & Videos prüfen</h1></div><button id="quick">Alle Fotos &amp; Videos nach Jahr verschieben</button></div>

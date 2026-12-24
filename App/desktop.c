@@ -5,7 +5,7 @@
 #include <shobjidl.h>
 #include <WebView2.h>
 #include <stdio.h>
-#define TITLE L"Fozzys Media Organizer 3.1 Beta"
+#define TITLE L"Fozzys Media Organizer 3.2 Beta"
 static HWND window;
 static ICoreWebView2Controller *ctrl;
 static ICoreWebView2 *view;

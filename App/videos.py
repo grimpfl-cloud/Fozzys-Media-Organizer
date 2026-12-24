@@ -12,6 +12,12 @@ EXT=VIDEO|set('3g2 3gpp asf flv f4v m2t m2v mod tod dv ts ogv qt rm rmvb mpeg4 m
 SKIP={Q.casefold(),'#recycle','@eadir','.snapshot','#snapshot','$recycle.bin','@tmp','.trash','@sharesnap'}
 UNKNOWN='Ohne Aufnahmejahr'
 import dates
+def open_media(p):
+    if os.name=='nt':os.startfile(str(p),'open')
+    else:
+        import subprocess,sys
+        subprocess.run([sys.executable,str(Path(__file__).with_name('linux.py')),'open',str(p)],check=True)
+
 from cleaner import compare,protect
 def year_for(path,allow_encoded=True):
     return dates.video(path,allow_encoded,MediaInfo)
@@ -240,12 +246,12 @@ class Job:
             validate(f,r[sig])
             return f
         if action=='target':
-            os.startfile(str(checked('match','fingerprint',self.b)),'open')
+            open_media(checked('match','fingerprint',self.b))
             return True
         if r.get('removed'):raise ValueError('Quelle bereits gelöscht.')
         p=checked('src','sig',self.a)
         if action=='source':
-            os.startfile(str(p),'open')
+            open_media(p)
             return True
         if action!='remove' or not r.get('canRemove'):raise ValueError('Keine bestätigte Kopie.')
         separate(self.a,self.b)

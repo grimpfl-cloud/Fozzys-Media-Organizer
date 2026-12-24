@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0-beta.1 · 2026-12-24
+
+- CachyOS / Linux x86_64 Flatpak with a local browser UI, folder picker and XDG storage.
+- Windows x64 online starter and offline build option.
+- Fixed GitHub repository, stable/beta filters, notes before manual verified download.
+
 ## 3.1.0-beta.2 · 2026-12-24
 
 - Custom selection now defaults to File date. The full move keeps automatic capture-date priority. The two modes remember independent choices while the window is open.

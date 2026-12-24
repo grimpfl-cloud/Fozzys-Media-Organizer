@@ -2,15 +2,20 @@
 
 # Fozzys Media Organizer
 
-**3.1 Beta 2 · Windows x64 · Deutsch / English · Portable**
+**3.2 Beta 1 · Windows x64 und CachyOS / Linux x86_64 · Deutsch / English**
 
-Find identical photos and videos even after renaming, compare local and NAS folders and move missing files into year folders. Detected Apple Live Photos stay outside the results. Processing runs on your PC.
+Finde identische Fotos und Videos unabhängig vom Dateinamen, vergleiche lokale Ordner mit deinem NAS und sortiere fehlende Aufnahmen nach Jahr. Erkannte Live Photos bleiben bei der Videosuche außen vor.
 
-[Installation · Windows](docs/INSTALL.md) · [Deutsches Handbuch](docs/Handbuch.md) · [English guide](docs/Guide.md) · [Release notes](CHANGELOG.md) · [Safety](SECURITY.md) · [Build and release](docs/Release.md)
+## [Download auf GitHub](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.1)
 
-**Keine EXE im Download?** Die [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) enthält auf GitHub nur den Quellcode. Mit der [Windows-Anleitung](docs/INSTALL.md) erstellst du daraus die portable App.
+| System | Unter „Assets“ auswählen | Erster Start |
+|---|---|---|
+| Windows x64 | `…-Windows-x64.zip` | Vollständig entpacken, **Einrichten.cmd** ausführen, später die EXE öffnen |
+| CachyOS / Linux x86_64 | `…-Linux-x86_64.flatpak` | [Flatpak installieren](docs/INSTALL.md#cachyos), im App-Menü starten |
 
-**No EXE in the download?** [Beta 2](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.1.0-beta.2) is a source release. Follow the [Windows build instructions](docs/INSTALL.md#english) to create the portable app.
+**Source code** und **Code → Download ZIP** enthalten den Quellcode. Die fertigen Startpakete laden einmalig geprüfte Komponenten aus dem Internet. Danach kannst du deine Medien offline bearbeiten.
+
+[Installation](docs/INSTALL.md) · [Handbuch](docs/Handbuch.md) · [English instructions](docs/INSTALL.md#english) · [English guide](docs/Guide.md) · [Changelog](CHANGELOG.md) · [Safety](SECURITY.md) · [Build](docs/Release.md)
 
 ![Compare two generated sample pictures in the German interface](docs/compare.png)
 
@@ -34,10 +39,10 @@ Extract the entire Windows package to a writable folder and launch **Fozzys Medi
 - Folder and file sizes, duplicate counts and CSV reports
 - Photos and videos grouped by year, with source subfolders preserved
 - Byte comparison before removing a duplicate, plus guards against links and changed files
-- Optional GitHub release checks and checksum-verified ZIP downloads, disabled by default
+- Optional GitHub release checks and checksum-verified package downloads, disabled by default
 
 ## Development
 
-See [Windows setup and build](docs/INSTALL.md#english) for the complete PowerShell commands. The public GitHub Actions workflow runs tests and builds the app. Only private repositories upload temporary artifacts.
+See [Windows setup and build](docs/INSTALL.md#english) for the complete PowerShell commands. The public GitHub Actions workflow runs tests and builds the app. The release job publishes the Windows starter and Linux Flatpak after both builds pass.
 
 [MIT](LICENSE) applies to original project files. See [Third-party review](THIRD_PARTY.md) before distributing binaries. This beta is unsigned. Windows and SMB acceptance tests remain open.

@@ -1,4 +1,5 @@
-Fozzys Media Organizer 3.1 Beta 2  |  Windows x64
+Fozzys Media Organizer 3.2 Beta 1 | Windows x64 und Linux x86_64
+Bei GitHub-Paketen zuerst Einrichten.cmd ausführen. CachyOS siehe docs/INSTALL.html.
 
 Keine EXE im ZIP?
 Das GitHub-Archiv enthält Quellcode. Öffne docs/INSTALL.html für die
@@ -11,7 +12,7 @@ Fozzys Media Organizer.exe starten. Microsoft Edge WebView2 ist erforderlich.
 Für Tests Kopien verwenden. Direktes Löschen ist endgültig.
 Handbuch mit Bildern in docs/Handbuch.html, Versionshinweise in CHANGELOG.md.
 Eine aktualisierte Version immer separat entpacken. Alte Quarantäne behalten.
-Keine automatischen Downloads ohne Aktivierung unter Updates.
+Die optionale Updateprüfung startet keinen Download.
 
 No EXE in the ZIP?
 Open docs/INSTALL.html and choose English. Follow the PowerShell steps

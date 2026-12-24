@@ -19,3 +19,7 @@ The MIT license covers original project code and documentation. Dependencies ret
 The runtime is for internal testing. Do not publish the binary ZIP or build artifacts until the exact corresponding sources and build scripts for the shipped copyleft components, linked libraries, runtime redistribution terms and notices have been reconciled. Resolve the HEIF wheel's combined license declarations or replace it with a suitable build. Verify the actual FFmpeg configuration with ffmpeg.exe -buildconf and ffmpeg.exe -L. A link to an upstream release alone does not establish a match. Review codecs and patents in distribution jurisdictions. Retain all bundled notices.
 
 References: [FFmpeg legal information](https://ffmpeg.org/legal.html), [GPLv3 section 6](https://www.gnu.org/licenses/gpl-3.0.html#section6), [pillow-heif](https://github.com/bigcat88/pillow_heif), [Gyan builds](https://www.gyan.dev/ffmpeg/builds/), [CPython distribution](https://www.python.org/ftp/python/3.12.10/), [WebView2 SDK](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2903.40).
+
+## 3.2 beta online packages
+
+The Windows starter downloads CPython and WebView2Loader from their vendors. Both starters download six pinned wheels directly from files.pythonhosted.org. See App/wheels.json for exact per-platform URLs, sizes and hashes. The Flatpak uses the GNOME 50 runtime. Dependencies are stored locally after setup. Recheck all component obligations before redistributing any offline package.

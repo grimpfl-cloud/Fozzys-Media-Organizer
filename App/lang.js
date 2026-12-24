@@ -43,7 +43,7 @@ const labels={
  "Abbrechen": "Cancel",
  "Auswahl jetzt verschieben": "Move selection now",
  "CSV exportieren ↓": "Export CSV ↓",
- "Unterstrichene Pfade öffnen die Datei in Windows. Geplante Ziele sind reiner Text.": "Underlined paths open files in Windows. Planned destinations appear as plain text.",
+ "Unterstrichene Pfade öffnen die Datei im Standardprogramm. Geplante Ziele sind reiner Text.": "Underlined paths open files in the default application. Planned destinations appear as plain text.",
  "„Quelle löschen“ entfernt die Datei aus dem Quellordner sofort nach dem Inhaltsvergleich. Kein Papierkorb.": "“Delete source” immediately removes the file from the source folder after comparing contents. No Recycle Bin.",
  "Wahl": "Select",
  "Größe": "Size",

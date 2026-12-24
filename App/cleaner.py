@@ -12,9 +12,9 @@ PHOTO=set('jpg jpeg jpe jfif webp avif heic heif gif png tiff tif bmp'.split())|
 VIDEO=set('mov mp4 m4v mpg mpeg mkv mts m2ts avi webm 3gp wmv vob mxf 3g2 3gpp asf flv f4v m2t m2v mod tod dv ts ogv qt rm rmvb mpeg4 m4p'.split())
 SIDE={'aae','xmp','thm','dop','json'}
 Q='.Fozzy-Quarantaene'
-HOME=Path(__file__).resolve().parent.parent/'Daten'
+from updates import DATA as HOME
 def db():
-    HOME.mkdir(exist_ok=True,mode=0o700)
+    HOME.mkdir(parents=True,exist_ok=True,mode=0o700)
     c=sqlite3.connect(HOME/'index.db',timeout=30)
     c.executescript('''CREATE TABLE IF NOT EXISTS cache(p TEXT PRIMARY KEY,n INTEGER,t INTEGER,h TEXT,m TEXT);
     CREATE TABLE IF NOT EXISTS imported(q TEXT PRIMARY KEY);

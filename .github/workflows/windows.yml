@@ -1,4 +1,4 @@
-name: Windows beta
+name: Windows and Linux beta
 on:
   push:
   pull_request:
@@ -21,12 +21,58 @@ jobs:
       - run: python -m pip install --no-deps --require-hashes -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python build.py
+      - run: python packaging/windows.py
+      - name: Test online setup in an isolated folder
+        shell: pwsh
+        run: |
+          Expand-Archive -Path public/*.zip -DestinationPath check
+          Set-Location (Get-ChildItem check -Directory)[0].FullName
+          (Get-Content Einrichten.cmd) -replace '^start "" .*','exit /b 0' -replace '^pause$','exit /b 1' | Set-Content -Encoding Ascii test.cmd
+          .\test.cmd
+          if (!(Test-Path App/ready.txt)) {throw 'Setup failed'}
       - uses: actions/upload-artifact@v4
-        if: github.event.repository.private == true
         with:
-          name: Windows-x64-beta
-          path: |
-            dist/*.zip
-            dist/*.sha256
-          retention-days: 7
+          name: windows-starter
+          path: public/*.zip
           if-no-files-found: error
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y flatpak ostree
+          sh packaging/flatpak.sh
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive --no-related flathub org.gnome.Platform//50
+          flatpak install --user -y --noninteractive --no-deps dist/*.flatpak
+          flatpak run --command=python3 io.github.grimpfl_cloud.FozzysMediaOrganizer /app/share/fozzys/smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-flatpak
+          path: dist/*.flatpak
+          if-no-files-found: error
+  publish:
+    needs: [portable, linux]
+    if: github.repository == 'grimpfl-cloud/Fozzys-Media-Organizer' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Release 3.2.0-beta.1'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publish tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd packages
+          sha256sum *.zip *.flatpak > SHA256SUMS.txt
+          gh release create v3.2.0-beta.1 --target "$GITHUB_SHA" --prerelease --title "Fozzys Media Organizer 3.2 Beta 1" --notes-file ../packaging/notes.md *.flatpak *.zip SHA256SUMS.txt
