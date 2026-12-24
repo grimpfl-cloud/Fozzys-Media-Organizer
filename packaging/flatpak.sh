@@ -8,10 +8,10 @@ trap 'rm -rf "$work"' EXIT
 base=$work/build
 files=$base/files
 app=$files/share/fozzys
-icons=$files/share/icons/hicolor/scalable/apps
+icons=$files/share/icons/hicolor/128x128/apps
 mkdir -p "$files/bin" "$files/share/applications" "$icons" "$app" "$base/export" dist
 cp packaging/smoke.py App/*.py App/*.js App/ui.html App/wheels.json LICENSE THIRD_PARTY.md "$app/"
-cp docs/logo.svg "$icons/$id.svg"
+rsvg-convert -w 128 -h 128 docs/logo.svg -o "$icons/$id.png"
 cat > "$files/bin/fozzys" <<'EOF'
 #!/bin/sh
 exec python3 -EsB /app/share/fozzys/linux.py
@@ -38,9 +38,9 @@ shared=network;ipc;
 sockets=wayland;fallback-x11;
 filesystems=xdg-pictures;xdg-videos;/mnt;/media;/run/media;
 EOF
-mkdir -p "$base/export/share/applications" "$base/export/share/icons/hicolor/scalable/apps"
+mkdir -p "$base/export/share/applications" "$base/export/share/icons/hicolor/128x128/apps"
 cp "$files/share/applications/$id.desktop" "$base/export/share/applications/"
-cp "$icons/$id.svg" "$base/export/share/icons/hicolor/scalable/apps/"
+cp "$icons/$id.png" "$base/export/share/icons/hicolor/128x128/apps/"
 out=dist/Fozzys-Media-Organizer-$version-Linux-x86_64.flatpak
 flatpak build-export --disable-sandbox --arch=x86_64 "$work/repo" "$base" beta
 flatpak build-bundle --arch=x86_64 --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo "$work/repo" "$out" "$id" beta
