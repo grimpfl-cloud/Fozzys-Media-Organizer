@@ -57,7 +57,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [portable, linux]
-    if: github.repository == 'grimpfl-cloud/Fozzys-Media-Organizer' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Release 3.2.0-beta.1'
+    if: github.repository == 'grimpfl-cloud/Fozzys-Media-Organizer' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Release 3.2.0-beta.2'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -75,4 +75,4 @@ jobs:
         run: |
           cd packages
           sha256sum *.zip *.flatpak > SHA256SUMS.txt
-          gh release create v3.2.0-beta.1 --target "$GITHUB_SHA" --prerelease --title "Fozzys Media Organizer 3.2 Beta 1" --notes-file ../packaging/notes.md *.flatpak *.zip SHA256SUMS.txt
+          gh release create v3.2.0-beta.2 --target "$GITHUB_SHA" --prerelease --title "Fozzys Media Organizer 3.2 Beta 2" --notes-file ../packaging/notes.md *.flatpak *.zip SHA256SUMS.txt

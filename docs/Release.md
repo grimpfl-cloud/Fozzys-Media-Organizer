@@ -1,4 +1,4 @@
-# Release 3.2.0-beta.1
+# Release 3.2.0-beta.2
 
 - Windows x64 · Run the tests and build.py per [INSTALL](INSTALL.md). The resulting dist ZIP is the full offline package. Run `python packaging/windows.py` to create the public online starter in public. Only the launcher, setup script, project files and notices ship in this starter.
 - Linux x86_64 · Install flatpak, librsvg2-bin and ostree. Run `sh packaging/flatpak.sh` from the repository. CI installs GNOME 50 and runs packaging/smoke.py inside the resulting Flatpak to verify dependency loading.

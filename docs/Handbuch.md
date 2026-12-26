@@ -1,4 +1,4 @@
-# Handbuch · 3.2 Beta 1
+# Handbuch · 3.2 Beta 2
 
 [Windows und CachyOS installieren](INSTALL.md)
 

@@ -127,8 +127,8 @@ class TestOrganizer(unittest.TestCase):
         for channel in ('stable','beta'):
             updates.save(dict(repo='sample/other',channel=channel,auto=True))
             self.assertEqual(updates.settings()['repo'],updates.REPO)
-            name='Fozzys-Media-Organizer-3.2.0-beta.2-'+updates.SUFFIX
-            feed=[dict(tag_name='v3.2.0-beta.2',draft=False,prerelease=True,body='notes',
+            name='Fozzys-Media-Organizer-3.2.0-beta.3-'+updates.SUFFIX
+            feed=[dict(tag_name='v3.2.0-beta.3',draft=False,prerelease=True,body='notes',
                        assets=[dict(name=name,size=3,digest='sha256:'+'1'*64)])]
             with patch.object(updates,'fetch',return_value=io.BytesIO(json.dumps(feed).encode())) as f:
                 result=updates.check(True)

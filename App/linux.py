@@ -1,6 +1,6 @@
-"""Linux desktop controller. The local browser session ends with the controller."""
+"""Linux launcher. Reuse the local session until the user chooses Quit."""
 import ctypes as c
-import fcntl, os, subprocess, sys, tempfile, threading, time
+import fcntl, os, subprocess, sys, tempfile, threading
 from pathlib import Path
 import runtime, updates
 
@@ -66,11 +66,16 @@ def prepare():
 
 def main():
     updates.DATA.mkdir(mode=0o700,parents=True,exist_ok=True)
-    guard=(updates.DATA/'session.lock').open('a')
-    try:fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
-    except BlockingIOError:
-        message('Bereits geöffnet · Already running')
-        return
+    with (updates.DATA/'session.lock').open('a') as guard:
+        activate=updates.DATA/'reopen.request'
+        try:fcntl.flock(guard,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:
+            # Signal the owner without persisting the URL or its access token.
+            activate.touch(mode=0o600)
+            return
+        serve(activate)
+
+def serve(activate):
     prepare()
     import start
     start.cleaner.db().close()
@@ -83,25 +88,15 @@ def main():
         thread=threading.Thread(target=server.serve_forever,daemon=True)
         thread.start()
         try:
+            # Coalesce additional starts during setup into the initial launch.
+            activate.unlink(missing_ok=True)
             launch(url)
-            w=dialog('Die App läuft im Browser.\nThe app is running in your browser.',0)
-            gtk.gtk_dialog_add_button(w,b'Browser',1)
-            gtk.gtk_dialog_add_button(w,b'Beenden / Quit',2)
-            result=[]
-            @c.CFUNCTYPE(None,c.c_void_p,c.c_int,c.c_void_p)
-            def response(widget,code,user):result.append(code)
-            gtk.g_signal_connect_data(w,b'response',response,None,None,0)
-            gtk.gtk_window_set_deletable(w,0)
-            gtk.gtk_widget_show_all(w)
-            while not stop.is_set():
-                while gtk.gtk_events_pending():gtk.gtk_main_iteration()
-                if result:
-                    if result.pop()==1:launch(url)
-                    else:
-                        try:start.api('quit',{})
-                        except ValueError as e:message(str(e))
-                time.sleep(.08)
-            gtk.gtk_widget_destroy(w)
+            while not stop.wait(.5):
+                if not activate.exists():continue
+                try:activate.unlink()
+                except FileNotFoundError:continue
+                try:launch(url)
+                except RuntimeError as exc:message(str(exc))
         finally:
             server.shutdown()
             thread.join()

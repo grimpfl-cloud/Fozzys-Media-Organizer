@@ -5,7 +5,7 @@ APP=Path(__file__).resolve().parent
 DATA=APP.parent/'Daten' if os.name=='nt' else Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')/'fozzys-media-organizer'
 REPO='grimpfl-cloud/Fozzys-Media-Organizer'
 SUFFIX='Windows-x64.zip' if os.name=='nt' else 'Linux-x86_64.flatpak'
-CURRENT='3.2.0-beta.1'
+CURRENT='3.2.0-beta.2'
 LIMIT=350*1024**2
 gate=threading.Lock()
 def version(tag):

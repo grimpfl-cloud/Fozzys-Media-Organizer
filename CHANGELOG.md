@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0-beta.2 · 2026-12-26
+
+- Linux opens directly in the browser without a separate status dialog. Launch again to reopen the running session. Quit from the app toolbar.
+
 ## 3.2.0-beta.1 · 2026-12-24
 
 - CachyOS / Linux x86_64 Flatpak with a local browser UI, folder picker and XDG storage.

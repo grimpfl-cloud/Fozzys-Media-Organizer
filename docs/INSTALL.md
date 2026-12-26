@@ -1,6 +1,6 @@
-# Installation · Fozzys Media Organizer 3.2 Beta 1
+# Installation · Fozzys Media Organizer 3.2 Beta 2
 
-[GitHub Releases](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.1) · [English](#english) · [Handbuch](Handbuch.md)
+[GitHub Releases](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.2) · [English](#english) · [Handbuch](Handbuch.md)
 
 Wähle unter **Assets** das Paket für dein System. **Source code** und **Code → Download ZIP** liefern Quellcode ohne EXE. Beide Startpakete sind unsigniert. Du kannst den SHA-256-Wert mit `SHA256SUMS.txt` im Release vergleichen. Teste zunächst eine Kopie deines Fotoordners. Direktes Löschen ist endgültig.
 
@@ -11,11 +11,11 @@ Für x86_64 im Downloadordner im Terminal ausführen. Überspringe die erste Zei
 ```bash
 sudo pacman -S --needed flatpak
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user ./Fozzys-Media-Organizer-3.2.0-beta.1-Linux-x86_64.flatpak
+flatpak install --user ./Fozzys-Media-Organizer-3.2.0-beta.2-Linux-x86_64.flatpak
 flatpak run io.github.grimpfl_cloud.FozzysMediaOrganizer
 ```
 
-Die GNOME-Laufzeit wird auch unter KDE Plasma verwendet. Bestätige beim ersten Start den Download der Medienbibliotheken von PyPI (rund 110 MB zusätzlich zur Laufzeit). Nach der SHA-256-Prüfung öffnet sich die Oberfläche lokal im Standardbrowser. Über **Browser** im kleinen Programmfenster kannst du den Tab erneut öffnen. **Beenden** beendet auch den lokalen Dienst.
+Die GNOME-Laufzeit wird auch unter KDE Plasma verwendet. Bestätige beim ersten Start den Download der Medienbibliotheken von PyPI (rund 110 MB zusätzlich zur Laufzeit). Nach der SHA-256-Prüfung öffnet sich die Oberfläche lokal im Standardbrowser. Ein erneuter Start über das App-Menü öffnet dieselbe Sitzung. Beim Schließen des Tabs läuft sie im Hintergrund weiter. **Beenden** beendet auch den lokalen Dienst.
 
 Die App hat Schreibzugriff auf Bilder, Videos und eingebundene Laufwerke unter `/mnt`, `/media` und `/run/media`. Binde eine Synology-Freigabe z. B. unter `/mnt/NAS` ein. Verwende den lokalen Pfad, keine smb-URL. Weitere Ordner kannst du in den KDE-Flatpak-Berechtigungen freigeben. Änderungen an Originaldateien wirken auch auf das NAS.
 
@@ -23,7 +23,7 @@ Daten und geprüfte Updates liegen unter `~/.var/app/io.github.grimpfl_cloud.Foz
 
 ## Windows x64
 
-Entpacke `Fozzys-Media-Organizer-3.2.0-beta.1-Windows-x64.zip` in einen neuen beschreibbaren Ordner. **Einrichten.cmd** lädt einmalig Python, WebView2Loader und Medienbibliotheken von Python.org, NuGet und PyPI. Nach der Prüfung startet die App. Später reicht **Fozzys Media Organizer.exe**. Die Microsoft Edge WebView2 Runtime muss installiert sein. Bei einem bereits vollständig gebauten Offlinepaket ohne Einrichten.cmd kannst du direkt die EXE öffnen.
+Entpacke `Fozzys-Media-Organizer-3.2.0-beta.2-Windows-x64.zip` in einen neuen beschreibbaren Ordner. **Einrichten.cmd** lädt einmalig Python, WebView2Loader und Medienbibliotheken von Python.org, NuGet und PyPI. Nach der Prüfung startet die App. Später reicht **Fozzys Media Organizer.exe**. Die Microsoft Edge WebView2 Runtime muss installiert sein. Bei einem bereits vollständig gebauten Offlinepaket ohne Einrichten.cmd kannst du direkt die EXE öffnen.
 
 Für ein Update die App beenden und den bisherigen Ordner sichern. Kopiere bei Bedarf den gesamten alten Ordner `Daten` vor dem ersten Start in den neuen Programmordner, um den Quarantäneverlauf zu behalten. Die Quarantänedateien müssen an ihren bisherigen Orten bleiben.
 
@@ -49,7 +49,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe build.py
 ```
 
-Der letzte Befehl lädt die benötigten Komponenten und erstellt unter `dist` die Datei `Fozzys-Media-Organizer-3.2.0-beta.1-Windows-x64.zip` sowie eine Prüfsummendatei mit der Endung `.sha256`.
+Der letzte Befehl lädt die benötigten Komponenten und erstellt unter `dist` die Datei `Fozzys-Media-Organizer-3.2.0-beta.2-Windows-x64.zip` sowie eine Prüfsummendatei mit der Endung `.sha256`.
 
 ## 3. Portable App starten
 
@@ -64,11 +64,11 @@ Entpacke das **Windows-ZIP** vollständig in einen eigenen beschreibbaren Ordner
 
 ## English
 
-[Download the release](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.1). Choose the Windows ZIP or Linux Flatpak under Assets. Source archives do not include an EXE.
+[Download the release](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.2). Choose the Windows ZIP or Linux Flatpak under Assets. Source archives do not include an EXE.
 
 **Windows** · Extract the entire ZIP into a new writable directory. Run **Einrichten.cmd** once to install verified dependencies. Afterwards open the EXE. WebView2 is required.
 
-**CachyOS** · Run the [commands above](#cachyos) from Downloads. Accept the initial media library download. Use **Quit** to stop the local browser service. Mount network shares under /mnt. The app can modify files in your Pictures and Videos directories and mounted media. Test with copies first.
+**CachyOS** · Run the [commands above](#cachyos) from Downloads. Accept the initial media library download. Launch again to reopen the same session after closing the tab. Use **Quit** to stop the local browser service. Mount network shares under /mnt. The app can modify files in your Pictures and Videos directories and mounted media. Test with copies first.
 
 ### Optional Windows build from source
 
