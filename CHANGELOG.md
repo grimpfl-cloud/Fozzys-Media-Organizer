@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0-beta.5 · 2026-12-27
+
+- On Windows, retry certificate verification errors with the system HTTPS client. Keep HTTPS, redirect checks, download limits and package hashes.
+
 ## 3.2.0-beta.4 · 2026-12-27
 
 - Added a visible photo, video or combined filter to both move modes. Changing the selection invalidates the preview. The server checks the selected type before moving files.

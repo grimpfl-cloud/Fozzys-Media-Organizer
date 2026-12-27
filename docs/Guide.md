@@ -1,4 +1,4 @@
-# Fozzys Media Organizer · 3.2 Beta 4
+# Fozzys Media Organizer · 3.2 Beta 5
 
 [Windows and CachyOS installation](INSTALL.md#english)
 

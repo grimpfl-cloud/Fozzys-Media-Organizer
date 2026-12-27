@@ -1,4 +1,4 @@
-Fozzys Media Organizer 3.2 Beta 4 | Windows x64 und Linux x86_64
+Fozzys Media Organizer 3.2 Beta 5 | Windows x64 und Linux x86_64
 Bei GitHub-Paketen zuerst Einrichten.cmd ausführen. CachyOS siehe docs/INSTALL.html.
 
 Keine EXE im ZIP?

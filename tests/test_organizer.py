@@ -151,12 +151,38 @@ class TestOrganizer(unittest.TestCase):
         with patch.object(updates,'fetch') as f:
             self.assertEqual(updates.check(True),{})
             f.assert_not_called()
+    def test_windows_certificate_retry(self):
+        def expired():
+            raise updates.urllib.error.URLError(updates.ssl.SSLCertVerificationError('expired'))
+        def curl(args,**kw):
+            self.assertEqual(args[1],'-q')
+            self.assertNotIn('--insecure',args)
+            self.assertNotIn('-L',args)
+            Path(args[args.index('--output')+1]).write_bytes(b'test')
+            return updates.subprocess.CompletedProcess(args,0,b'200 ')
+        with patch.object(updates,'WINDOWS',True), patch.dict(os.environ,SystemRoot='C:/Windows'), patch.object(updates.subprocess,'run',side_effect=curl) as run:
+            with updates.verified(expired,'https://github.com/test',5,updates.GH_HOSTS) as f:
+                self.assertEqual(f.read(),b'test')
+            run.side_effect=None
+            run.return_value=updates.subprocess.CompletedProcess([],60,b'')
+            with self.assertRaisesRegex(ValueError,'Windows-Zertifikate'):
+                with updates.verified(expired,'https://github.com/test',5,updates.GH_HOSTS):pass
+            run.return_value=updates.subprocess.CompletedProcess([],0,b'302 https://invalid.example/download')
+            with self.assertRaisesRegex(ValueError,'redirect blocked'):
+                with updates.windows_fetch('https://github.com/test',5,updates.GH_HOSTS):pass
+            self.assertEqual(run.call_count,3)
+    def test_no_retry_unrelated(self):
+        def offline():raise updates.urllib.error.URLError('offline')
+        with patch.object(updates,'WINDOWS',True), patch.object(updates,'windows_fetch') as retry:
+            with self.assertRaises(updates.urllib.error.URLError):
+                with updates.verified(offline,'https://github.com/test',5,updates.GH_HOSTS):pass
+            retry.assert_not_called()
     def test_channel(self):
         for channel in ('stable','beta'):
             updates.save(dict(repo='sample/other',channel=channel,auto=True))
             self.assertEqual(updates.settings()['repo'],updates.REPO)
-            name='Fozzys-Media-Organizer-3.2.0-beta.5-'+updates.SUFFIX
-            feed=[dict(tag_name='v3.2.0-beta.5',draft=False,prerelease=True,body='notes',
+            name='Fozzys-Media-Organizer-3.2.0-beta.6-'+updates.SUFFIX
+            feed=[dict(tag_name='v3.2.0-beta.6',draft=False,prerelease=True,body='notes',
                        assets=[dict(name=name,size=3,digest='sha256:'+'1'*64)])]
             with patch.object(updates,'fetch',return_value=io.BytesIO(json.dumps(feed).encode())) as f:
                 result=updates.check(True)

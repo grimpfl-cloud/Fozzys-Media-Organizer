@@ -1,6 +1,6 @@
-# Installation · Fozzys Media Organizer 3.2 Beta 4
+# Installation · Fozzys Media Organizer 3.2 Beta 5
 
-[GitHub Releases](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.4) · [English](#english) · [Handbuch](Handbuch.md)
+[GitHub Releases](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.5) · [English](#english) · [Handbuch](Handbuch.md)
 
 Wähle unter **Assets** das Paket für dein System. **Source code** und **Code → Download ZIP** liefern Quellcode ohne EXE. Beide Startpakete sind unsigniert. Du kannst den SHA-256-Wert mit `SHA256SUMS.txt` im Release vergleichen. Teste zunächst eine Kopie deines Fotoordners. Direktes Löschen ist endgültig.
 
@@ -11,7 +11,7 @@ Für x86_64 im Downloadordner im Terminal ausführen. Überspringe die erste Zei
 ```bash
 sudo pacman -S --needed flatpak
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user ./Fozzys-Media-Organizer-3.2.0-beta.4-Linux-x86_64.flatpak
+flatpak install --user ./Fozzys-Media-Organizer-3.2.0-beta.5-Linux-x86_64.flatpak
 flatpak run io.github.grimpfl_cloud.FozzysMediaOrganizer
 ```
 
@@ -23,7 +23,7 @@ Daten und geprüfte Updates liegen unter `~/.var/app/io.github.grimpfl_cloud.Foz
 
 ## Windows x64
 
-Entpacke `Fozzys-Media-Organizer-3.2.0-beta.4-Windows-x64.zip` in einen neuen beschreibbaren Ordner. **Einrichten.cmd** lädt einmalig Python, WebView2Loader und Medienbibliotheken von Python.org, NuGet und PyPI. Nach der Prüfung startet die App. Später reicht **Fozzys Media Organizer.exe**. Die Microsoft Edge WebView2 Runtime muss installiert sein. Bei einem bereits vollständig gebauten Offlinepaket ohne Einrichten.cmd kannst du direkt die EXE öffnen.
+Entpacke `Fozzys-Media-Organizer-3.2.0-beta.5-Windows-x64.zip` in einen neuen beschreibbaren Ordner. **Einrichten.cmd** lädt einmalig Python, WebView2Loader und Medienbibliotheken von Python.org, NuGet und PyPI. Nach der Prüfung startet die App. Später reicht **Fozzys Media Organizer.exe**. Die Microsoft Edge WebView2 Runtime muss installiert sein. Bei einem bereits vollständig gebauten Offlinepaket ohne Einrichten.cmd kannst du direkt die EXE öffnen.
 
 Ab Windows 3.2 Beta 3 installiert **Jetzt aktualisieren** ein ausgewähltes Update und startet die App neu. Beende vorher alle Aufträge. Unter `Daten/Updates/Backup-…/previous` liegen die gesicherten Programmdateien sowie Kopien der Datenbank und Einstellungen. Die App behält die Quarantäne am bisherigen Ort. Nach einem Startfehler versucht sie die vorherigen Programmdateien wiederherzustellen. Bei geänderten Laufzeitabhängigkeiten ist eine separate Einrichtung erforderlich. **Herunterladen** speichert nur das ZIP. Unter Linux installierst du das Flatpak weiterhin manuell.
 
@@ -51,7 +51,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe build.py
 ```
 
-Der letzte Befehl lädt die benötigten Komponenten und erstellt unter `dist` die Datei `Fozzys-Media-Organizer-3.2.0-beta.4-Windows-x64.zip` sowie eine Prüfsummendatei mit der Endung `.sha256`.
+Der letzte Befehl lädt die benötigten Komponenten und erstellt unter `dist` die Datei `Fozzys-Media-Organizer-3.2.0-beta.5-Windows-x64.zip` sowie eine Prüfsummendatei mit der Endung `.sha256`.
 
 ## 3. Portable App starten
 
@@ -66,7 +66,7 @@ Entpacke das **Windows-ZIP** vollständig in einen eigenen beschreibbaren Ordner
 
 ## English
 
-[Download the release](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.4). Choose the Windows ZIP or Linux Flatpak under Assets. Source archives do not include an EXE.
+[Download the release](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.5). Choose the Windows ZIP or Linux Flatpak under Assets. Source archives do not include an EXE.
 
 From Windows 3.2 Beta 3, **Update now** installs a compatible package and restarts the app. Finish media tasks first. Backups of affected program files, settings and the database are in `Daten/Updates/Backup-…/previous`. Quarantine stays in place. If startup fails, the updater attempts to restore the previous program files. Changed runtime dependencies require a fresh setup. **Download** only saves the package. Linux continues to use manual Flatpak installation.
 

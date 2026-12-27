@@ -1,11 +1,12 @@
 """Opt-in GitHub Releases client. Fetch and verify the selected release before handoff."""
+import contextlib, ssl, subprocess, urllib.error
 import hashlib, json, os, re, threading, urllib.request, urllib.parse, tempfile
 from pathlib import Path
 APP=Path(__file__).resolve().parent
 DATA=APP.parent/'Daten' if os.name=='nt' else Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')/'fozzys-media-organizer'
 REPO='grimpfl-cloud/Fozzys-Media-Organizer'
 SUFFIX='Windows-x64.zip' if os.name=='nt' else 'Linux-x86_64.flatpak'
-CURRENT='3.2.0-beta.4'
+CURRENT='3.2.0-beta.5'
 LIMIT=350*1024**2
 gate=threading.Lock()
 def version(tag):
@@ -31,14 +32,59 @@ def save(d):
             json.dump(dict(channel=channel,auto=d['auto'] is True),f)
         os.replace(f.name,DATA/'updates.json')
     return True
+WINDOWS=os.name=='nt'
+GH_HOSTS=('release-assets.githubusercontent.com','objects.githubusercontent.com','github.com')
 class Redirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
-        u=urllib.parse.urlsplit(newurl)
-        if u.scheme!='https' or u.netloc not in ('release-assets.githubusercontent.com','objects.githubusercontent.com','github.com'):
-            raise ValueError('Update redirect blocked')
+        check_url(newurl,GH_HOSTS)
         return super().redirect_request(req,fp,code,msg,headers,newurl)
+def check_url(url,hosts):
+    u=urllib.parse.urlsplit(url)
+    if u.scheme!='https' or u.netloc not in hosts or '\\' in url or any(ord(c)<33 for c in url):
+        raise ValueError('Update redirect blocked')
+
+@contextlib.contextmanager
+def windows_fetch(url,limit,hosts):
+    # Use the OS client, with its normal certificate checks. Inspect every redirect.
+    exe=Path(os.environ['SystemRoot'])/'System32'/'curl.exe'
+    with tempfile.TemporaryDirectory() as folder:
+        path=Path(folder)/'response'
+        for i in range(6):
+            check_url(url,hosts)
+            args=[str(exe),'-q','--silent','--fail','--proto','=https','--globoff',
+                  '--connect-timeout','20','--max-time','300','--max-filesize',str(limit),
+                  '--user-agent','Fozzys-Media-Organizer/3.2','--output',str(path),
+                  '--write-out','%{http_code} %{redirect_url}','--url',url]
+            p=subprocess.run(args,capture_output=True,timeout=310,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+            if p.returncode:raise OSError('Windows HTTPS '+str(p.returncode))
+            status,_,url=p.stdout.decode('utf8').partition(' ')
+            if status=='200' and path.stat().st_size<=limit:
+                with path.open('rb') as f:yield f
+                return
+            if status not in ('301','302','303','307','308'):break
+            path.unlink(missing_ok=True)
+        raise ValueError('Unexpected HTTPS response')
+
+@contextlib.contextmanager
+def verified(open_url,url,limit,hosts):
+    try:
+        stream=open_url()
+    except urllib.error.URLError as exc:
+        if not WINDOWS or not isinstance(exc.reason,ssl.SSLCertVerificationError):raise
+        with contextlib.ExitStack() as stack:
+            try:stream=stack.enter_context(windows_fetch(url,limit,hosts))
+            except (OSError,ValueError,subprocess.SubprocessError) as err:
+                raise ValueError('HTTPS-Verbindung zu '+urllib.parse.urlsplit(url).hostname+
+                    ' fehlgeschlagen. Bitte Datum, Uhrzeit und Windows-Zertifikate prüfen. ('+
+                    str(exc.reason.verify_message if hasattr(exc.reason,'verify_message') else exc.reason)+')') from err
+            yield stream
+    else:
+        with stream:yield stream
+
 def fetch(url):
-    return urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={'User-Agent':'Fozzys-Media-Organizer/3.2'}),timeout=20)
+    req=urllib.request.Request(url,headers={'User-Agent':'Fozzys-Media-Organizer/3.2'})
+    return verified(lambda:urllib.request.build_opener(Redirect()).open(req,timeout=20),url,
+                    4*1024**2 if url.startswith('https://api.github.com/') else LIMIT,GH_HOSTS+('api.github.com',))
 def check(automatic=False,download=None):
     with gate:
         cfg=settings()

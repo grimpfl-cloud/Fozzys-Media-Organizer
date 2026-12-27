@@ -8,7 +8,8 @@ ABI = 'cp%d%d' % sys.version_info[:2]
 KEY = ABI + '-' + hashlib.sha256(LOCK.read_bytes()).hexdigest()[:16]
 
 def download(url, digest, size, path):
-    with urllib.request.urlopen(url,timeout=90) as src, path.open('xb') as out:
+    from updates import verified
+    with verified(lambda:urllib.request.urlopen(url,timeout=90),url,size,('files.pythonhosted.org','api.nuget.org','globalcdn.nuget.org')) as src, path.open('xb') as out:
         while chunk := src.read(1024*1024):
             if out.tell()+len(chunk)>size:raise ValueError('Unexpected file size')
             out.write(chunk)

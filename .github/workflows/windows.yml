@@ -20,6 +20,15 @@ jobs:
       - run: python -m pip install ziglang==0.13.0
       - run: python -m pip install --no-deps --require-hashes -r requirements.txt
       - run: python -m unittest discover -s tests -v
+      - name: Verify native HTTPS and GitHub asset redirect on Windows
+        working-directory: App
+        run: |
+          @'
+          import updates, hashlib
+          url='https://github.com/'+updates.REPO+'/releases/download/v3.2.0-beta.4/SHA256SUMS.txt'
+          with updates.windows_fetch(url,65536,updates.GH_HOSTS) as f:
+              assert hashlib.sha256(f.read()).hexdigest()=='3480ff3bde19dccfd903f446155bea08e3c4457ecad20e297146842efa3b10e0'
+          '@ | python -
       - run: python build.py
       - run: python packaging/windows.py
       - name: Test online setup in an isolated folder
@@ -58,7 +67,7 @@ jobs:
           if-no-files-found: error
   publish:
     needs: [portable, linux]
-    if: github.repository == 'grimpfl-cloud/Fozzys-Media-Organizer' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Release 3.2.0-beta.4'
+    if: github.repository == 'grimpfl-cloud/Fozzys-Media-Organizer' && github.ref == 'refs/heads/main' && github.event_name == 'push' && github.event.head_commit.message == 'Release 3.2.0-beta.5'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -76,4 +85,4 @@ jobs:
         run: |
           cd packages
           sha256sum *.zip *.flatpak > SHA256SUMS.txt
-          gh release create v3.2.0-beta.4 --target "$GITHUB_SHA" --prerelease --title "Fozzys Media Organizer 3.2 Beta 4" --notes-file ../packaging/notes.md *.flatpak *.zip SHA256SUMS.txt
+          gh release create v3.2.0-beta.5 --target "$GITHUB_SHA" --prerelease --title "Fozzys Media Organizer 3.2 Beta 5" --notes-file ../packaging/notes.md *.flatpak *.zip SHA256SUMS.txt
