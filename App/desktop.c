@@ -12,6 +12,9 @@ static ICoreWebView2 *view;
 static LPCWSTR address;
 static BOOL (WINAPI *busy)(void);
 static LONG picking;
+__declspec(dllexport) BOOL WINAPI CloseForUpdate(void){
+ return window && !picking && PostMessageW(window,WM_CLOSE,0,0);
+}
 static int error(LPCWSTR msg){MessageBoxW(window,msg,TITLE,MB_ICONERROR);return 1;}
 static HRESULT failed(HRESULT hr){
  wchar_t t[400];swprintf(t,400,L"Fenster konnte nicht gestartet werden (0x%08lX). Bitte Microsoft Edge WebView2 Runtime und Schreibrechte im Programmordner pr\u00fcfen.",hr);

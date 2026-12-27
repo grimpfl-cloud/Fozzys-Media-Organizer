@@ -21,7 +21,7 @@ def build(cache,out):
     cache.mkdir(parents=True,exist_ok=True)
     win.mkdir(parents=True)
     ff.mkdir()
-    for pat in ('*.py','*.html','*.js','*.c','*.ico','*.rc','WebView2-*.txt'):
+    for pat in ('*.py','wheels.json','*.html','*.js','*.c','*.ico','*.rc','WebView2-*.txt'):
         for file in APP.glob(pat):shutil.copy(file,a)
     for file in (APP/'FFmpeg').glob('*.txt'):shutil.copy(file,ff)
     for name in ['README.md','CHANGELOG.md','LICENSE','THIRD_PARTY.md','SECURITY.md','Liesmich.txt']:

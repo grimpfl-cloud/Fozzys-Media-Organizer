@@ -1,4 +1,4 @@
-# Safety review · 3.1 Beta
+# Safety review · 3.2 Beta
 
 Use an independent verified backup. Stop other writers and sync clients while reorganizing files. Use a standard Windows account. Keep the executable, DLLs and Daten folder on a trusted local volume. Paths, cached metadata, CSV files and quarantine records are private.
 
@@ -9,7 +9,7 @@ Use an independent verified backup. Stop other writers and sync clients while re
 - Before deleting a duplicate the app checks file identities, compares the streams byte by byte and verifies a SHA-256 digest. The Windows path requests handles that deny sharing for writes and deletion. It marks the opened source for deletion by handle. Unsupported sharing or file disposition can cause a safe refusal. Closing a viewer may help.
 - Cross-volume moves publish without replacement and compare again before removing the source. A failed operation may leave two copies. Review the report before retrying.
 - Quarantine purge requires a matching preview and journal entry, then verifies contents against the recorded digest. It does not check for another copy in the archive. Purging a unique item is final.
-- Optional update downloads use HTTPS and a fixed GitHub URL pattern, a bounded file size and GitHub asset digest. No downloaded program runs automatically.
+- Optional update downloads use HTTPS and a fixed GitHub URL pattern, a bounded file size and GitHub asset digest. Only the explicit Windows Update now action installs and runs release code. The helper rechecks the digest after shutdown and limits extraction to program files. The digest does not protect against a compromised publisher. Keep backups private.
 
 ## Remaining risks
 

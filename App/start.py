@@ -12,6 +12,9 @@ token=secrets.token_urlsafe(30)
 closing=False
 pick=None
 shutdown=None
+install_update=None
+close_for_update=None
+ready_check=None
 def report():
     out=io.StringIO()
     w=csv.writer(out,delimiter=';')
@@ -24,14 +27,21 @@ def report():
                 w.writerow([kind,i,safe(x['p']),x['n'],m.get('w',''),m.get('h',''),safe(m.get('date','')),m.get('gps',''),x.get('reason','')])
     return out.getvalue().encode('utf-8-sig')
 def api(a,d):
-    global scan,job,closing
+    global scan,job,closing,ready_check
+    if a=='updateReady':
+        with lock:
+            if ready_check:
+                ready_check()
+                ready_check=None
+        return True
+    if closing:raise ValueError('Fenster wird geschlossen.')
     if a=='language':
         if d.get('value') not in ('de','en'):raise ValueError('Language')
         with cleaner.db() as c:c.execute("INSERT OR REPLACE INTO settings VALUES('language',?)",(d['value'],))
         return True
     if a in ('updateSettings','updateSave','updateCheck'):
         import updates
-        if a=='updateSettings':return updates.settings()
+        if a=='updateSettings':return dict(updates.settings(),installable=callable(install_update))
         if a=='updateSave':return updates.save(d)
         return updates.check(bool(d.get('automatic')),d.get('download'))
     if a=='videoStatus':
@@ -45,7 +55,10 @@ def api(a,d):
         job.stop.set()
         return True
     if a=='qGet':return destination()
-    if a=='pick': return pick()
+    if a=='pick':
+        with lock:
+            if closing:raise ValueError('Fenster wird geschlossen.')
+            return pick()
     if a=='status':
         current=scan
         return dict(current.status,session=current.session,rates=current.rates.snapshot())
@@ -53,9 +66,15 @@ def api(a,d):
     if a=='history': return history()
     if a=='issues': return scan.errors
     with lock:
+        if ready_check:raise ValueError('Neustart noch nicht abgeschlossen.')
         if closing: raise ValueError("Fenster wird geschlossen.")
         if job.running(): raise ValueError('Medienauftrag läuft noch.')
         if scan.status['phase'] not in ['Fertig','Bereit','Pausiert','Fehler']: raise ValueError('Scan läuft noch.')
+        if a=='updateInstall' and callable(install_update):
+            if d.get('automatic') or d.get('confirmed') is not True:raise ValueError('Manueller Start erforderlich')
+            work=install_update(d.get('tag'))
+            closing=True
+            return dict(restarting=True,backup=str(work))
         if a=='quit' and os.name=='posix' and callable(shutdown):
             closing=True
             shutdown()
@@ -221,6 +240,9 @@ class Handler(BaseHTTPRequestHandler):
                 now=scan
                 if d.get('session')!=now.session:raise ValueError()
                 return self.answer(thumb(Path(now.items[d['id']]['p']),d.get('second',-1)),'image/jpeg')
-            self.answer(api(a,d),'text/csv' if a in ('report','videoReport','treeCSV','batchCSV') else 'application/json')
+            result=api(a,d)
+            try:self.answer(result,'text/csv' if a in ('report','videoReport','treeCSV','batchCSV') else 'application/json')
+            finally:
+                if a=='updateInstall' and closing:close_for_update()
         except (BrokenPipeError,ConnectionResetError):pass
         except Exception as e:self.answer(str(e),code=400)

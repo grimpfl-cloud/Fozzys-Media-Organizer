@@ -1,4 +1,4 @@
-# Handbuch · 3.2 Beta 2
+# Handbuch · 3.2 Beta 3
 
 [Windows und CachyOS installieren](INSTALL.md)
 
@@ -62,4 +62,4 @@ Oben rechts zwischen DE und EN wechseln. Technische Meldungen, einige Statusanga
 
 
 
-Das offizielle GitHub-Projekt ist fest hinterlegt. Wähle **Stabil** oder **Stabil + Beta**. **Jetzt prüfen** zeigt Version, Größe und Änderungen. Die optionale Prüfung beim Start ist anfangs aus. Erst **Herunterladen** speichert das Paket nach Größen- und SHA-256-Prüfung im Unterordner `Updates` des Datenordners. Folge der [Installation](INSTALL.md) für dein System.
+Wähle unter **Updates** den Kanal **Stabil** oder **Stabil + Beta** und dann **Jetzt prüfen**. Die optionale Startprüfung installiert nichts. Ab Windows 3.2 Beta 3 installiert **Jetzt aktualisieren** ein ausgewähltes Update und startet die App neu. Beende vorher alle Aufträge. Unter `Daten/Updates/Backup-…/previous` liegen die gesicherten Programmdateien sowie Kopien der Datenbank und Einstellungen. Die App behält die Quarantäne am bisherigen Ort. Nach einem Startfehler versucht sie die vorherigen Programmdateien wiederherzustellen. Bei geänderten Laufzeitabhängigkeiten ist eine separate Einrichtung erforderlich. **Herunterladen** speichert nur das ZIP. Unter Linux installierst du das Flatpak weiterhin manuell.

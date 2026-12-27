@@ -37,6 +37,12 @@ def main():
     import start,cleaner
     cleaner.db().close()
     start.pick=pick
+    import winupdate,updates
+    start.install_update=winupdate.begin
+    start.close_for_update=native.CloseForUpdate
+    key=os.environ.pop('FMO_START_CHECK','')
+    if key:
+        start.ready_check=lambda:winupdate.confirm_start(DATA,key,updates.CURRENT)
     CHECK=ct.WINFUNCTYPE(ct.c_int)
     @CHECK
     def busy():

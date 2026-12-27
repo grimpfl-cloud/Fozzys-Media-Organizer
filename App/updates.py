@@ -1,11 +1,11 @@
-"""Opt-in GitHub Releases client. Stage a verified package, never execute a download."""
+"""Opt-in GitHub Releases client. Fetch and verify the selected release before handoff."""
 import hashlib, json, os, re, threading, urllib.request, urllib.parse, tempfile
 from pathlib import Path
 APP=Path(__file__).resolve().parent
 DATA=APP.parent/'Daten' if os.name=='nt' else Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')/'fozzys-media-organizer'
 REPO='grimpfl-cloud/Fozzys-Media-Organizer'
 SUFFIX='Windows-x64.zip' if os.name=='nt' else 'Linux-x86_64.flatpak'
-CURRENT='3.2.0-beta.2'
+CURRENT='3.2.0-beta.3'
 LIMIT=350*1024**2
 gate=threading.Lock()
 def version(tag):
@@ -66,7 +66,7 @@ def check(automatic=False,download=None):
                     with dest.open('rb') as current:actual=hashlib.file_digest(current,'sha256').hexdigest()
                     if dest.stat().st_size!=asset['size'] or actual!=digest[7:]:
                         raise ValueError('Update file conflict')
-                    return dict(tag=tag,path=str(dest))
+                    return dict(tag=tag,path=str(dest),digest=digest[7:])
                 url='https://github.com/'+repo+'/releases/download/'+tag+'/'+name
                 tmp=None
                 try:
@@ -79,7 +79,7 @@ def check(automatic=False,download=None):
                         if out.tell()!=asset['size'] or h.hexdigest()!=digest[7:]:raise ValueError('Update SHA-256 mismatch')
                     from cleaner import move_no_replace
                     move_no_replace(tmp,dest)
-                    return dict(tag=tag,path=str(dest))
+                    return dict(tag=tag,path=str(dest),digest=digest[7:])
                 finally:
                     if tmp:tmp.unlink(missing_ok=True)
         if download is not None:raise ValueError('Release unavailable')

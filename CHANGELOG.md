@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.0-beta.3 · 2026-12-27
+
+- Windows one-click installation with package checks, file and database backups, restart and rollback on startup failure.
+- Running media operations prevent installation. Startup checks never initiate an install. Download-only mode remains available.
+- Earlier versions require a final manual installation. Linux continues to use Flatpak.
+
 ## 3.2.0-beta.2 · 2026-12-26
 
 - Linux opens directly in the browser without a separate status dialog. Launch again to reopen the running session. Quit from the app toolbar.

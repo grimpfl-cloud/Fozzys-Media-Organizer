@@ -1,4 +1,4 @@
-# Fozzys Media Organizer · 3.2 Beta 2
+# Fozzys Media Organizer · 3.2 Beta 3
 
 [Windows and CachyOS installation](INSTALL.md#english)
 
@@ -35,4 +35,4 @@ In automatic mode the year comes from capture metadata when available. Inspect f
 
 
 
-Updates uses the official GitHub project. Choose Stable or Stable + Beta. Startup checks are optional and off by default. Check now shows release notes and size. Download verifies the package size and SHA-256 before saving to the Updates subdirectory. Install manually using the [instructions](INSTALL.md#english).
+Select **Stable** or **Stable + Beta** and **Check now**. Startup checks never install anything. From Windows 3.2 Beta 3, **Update now** installs a compatible package and restarts the app. Finish media tasks first. Backups of affected program files, settings and the database are in `Daten/Updates/Backup-…/previous`. Quarantine stays in place. If startup fails, the updater attempts to restore the previous program files. Changed runtime dependencies require a fresh setup. **Download** only saves the package. Linux continues to use manual Flatpak installation.

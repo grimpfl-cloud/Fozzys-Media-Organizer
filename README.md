@@ -2,11 +2,11 @@
 
 # Fozzys Media Organizer
 
-**3.2 Beta 2 · Windows x64 und CachyOS / Linux x86_64 · Deutsch / English**
+**3.2 Beta 3 · Windows x64 und CachyOS / Linux x86_64 · Deutsch / English**
 
 Finde identische Fotos und Videos unabhängig vom Dateinamen, vergleiche lokale Ordner mit deinem NAS und sortiere fehlende Aufnahmen nach Jahr. Erkannte Live Photos bleiben bei der Videosuche außen vor.
 
-## [Download auf GitHub](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.2)
+## [Download auf GitHub](https://github.com/grimpfl-cloud/Fozzys-Media-Organizer/releases/tag/v3.2.0-beta.3)
 
 | System | Unter „Assets“ auswählen | Erster Start |
 |---|---|---|
@@ -18,6 +18,8 @@ Finde identische Fotos und Videos unabhängig vom Dateinamen, vergleiche lokale 
 [Installation](docs/INSTALL.md) · [Handbuch](docs/Handbuch.md) · [English instructions](docs/INSTALL.md#english) · [English guide](docs/Guide.md) · [Changelog](CHANGELOG.md) · [Safety](SECURITY.md) · [Build](docs/Release.md)
 
 ![Compare two generated sample pictures in the German interface](docs/compare.png)
+
+**Windows ab Beta 3** · Unter **Updates → Stabil + Beta → Jetzt prüfen** kannst du künftige kompatible Pakete mit **Jetzt aktualisieren** installieren. Beim Umstieg von älteren Versionen einmalig [die Anleitung](docs/INSTALL.md) beachten.
 
 ## Erste Schritte
 
