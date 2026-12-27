@@ -48,7 +48,7 @@ def main():
     def busy():
         if not start.lock.acquire(False):return 1
         try:
-            if start.job.running() or start.scan.status['phase'] not in ('Fertig','Bereit','Pausiert','Fehler'):return 1
+            if start.cloud.state['busy'] or start.job.running() or start.scan.status['phase'] not in ('Fertig','Bereit','Pausiert','Fehler'):return 1
             start.closing=True
             return 0
         finally:start.lock.release()

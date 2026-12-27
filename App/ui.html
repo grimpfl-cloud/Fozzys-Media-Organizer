@@ -56,6 +56,19 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #results>.empty{border:1px dashed #3e5674;background:#101c2e;padding:42px 18px}
 html[lang=en] .imageBox.held:after{content:"In quarantine"}
 #video .row>strong.mint{min-width:132px;font-size:16px}
+#cloud{width:min(900px,95vw);max-width:95vw;max-height:92vh;overflow:auto;padding:22px}
+#cloud h2{margin:0}#cloud .row{margin:9px 0;flex-wrap:wrap}
+#cloud input[type=text]{min-width:145px;width:180px;flex:1}
+#cloud label{font-weight:600}#cloud small{color:var(--muted)}
+#cloud p{margin:7px 0;overflow-wrap:anywhere}
+#cloud fieldset{margin:0;border:0;padding:0;min-width:0}
+#cloud .summary{background:#102036;padding:11px 15px;border-left:3px solid var(--mint);border-radius:4px}
+#cloudRows{max-height:180px;overflow:auto;margin:8px 0}
+#cloudRows div{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}
+#cloudRows span{color:var(--muted)}
+#cloud progress{width:100%;accent-color:var(--mint)}
+#cloudAlert{color:#ffca91;white-space:pre-wrap}
+#cloud [hidden]{display:none!important}
 </style>
 <header><div><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 64 64">
 <rect width="46" height="46" rx="17" fill="#192943"/>
@@ -65,8 +78,8 @@ html[lang=en] .imageBox.held:after{content:"In quarantine"}
 <circle cx="32" cy="33" r="13" fill="#162435" stroke="#fff2df" stroke-width="2.5"/>
 <circle cx="32" cy="33" r="7" fill="#67dfce"/><circle cx="35" cy="30" r="3" fill="#fff"/>
 <path d="M27 48H37L32 53Z" fill="#192943"/></svg>
-<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.2 BETA 3</small><span class="grow"></span>
-<button id="switch">Nach Jahr sortieren →</button><button id="options">Updates</button><button id="exitLinux" hidden>Beenden</button><select id="language" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div></header>
+<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.3 BETA 1</small><span class="grow"></span>
+<button id="switch">Nach Jahr sortieren →</button><button id="cloudOpen">iCloud</button><button id="options">Updates</button><button id="exitLinux" hidden>Beenden</button><select id="language" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div></header>
 <dialog id="prefs"><h2>Updates</h2><p id="uHint"></p><label>GitHub Repository<br><input type="text" id="repo" readonly style="width:100%"></label>
 <p><b id="installed"></b> · <select id="channel"><option value="stable">Stabil</option><option value="beta">Stabil + Beta</option></select></p>
 <pre id="notes" style="white-space:pre-wrap;max-height:23vh;overflow:auto"></pre>
@@ -806,4 +819,5 @@ async function refreshVideo(force){
 setInterval(async()=>{if(mode&&!updating&&!dirty&&$('switch').disabled){updating=true;try{await refreshVideo(false)}finally{updating=false}}},650)
 call('videoStatus').then(v=>{if(v.state!=='Bereit'&&v.state!=='Fehler'&&!mode)$('switch').click()})
 /*preferences*/
+/*icloud*/
 </script></html>

@@ -2,7 +2,8 @@ import bundles
 from cleaner import Scan, history, restore, thumb, Path, os, json, threading, io
 import csv, secrets
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-import album, cleaner
+import album, cleaner, icloud
+cloud = icloud.Assistant()
 from cleaner import destination,save_destination,check_destination
 from videos import Job
 job=Job()
@@ -44,6 +45,11 @@ def api(a,d):
         if a=='updateSettings':return dict(updates.settings(),installable=callable(install_update))
         if a=='updateSave':return updates.save(d)
         return updates.check(bool(d.get('automatic')),d.get('download'))
+    if a=='cloudCSV':return cloud.report(d.get('id'))
+    if a=='cloudStatus':return cloud.status(d)
+    if a=='cloudStop':
+        cloud.stop.set()
+        return True
     if a=='videoStatus':
         current=job
         state=dict(current.s,rates=current.rates.snapshot())
@@ -70,6 +76,8 @@ def api(a,d):
         if closing: raise ValueError("Fenster wird geschlossen.")
         if job.running(): raise ValueError('Medienauftrag läuft noch.')
         if scan.status['phase'] not in ['Fertig','Bereit','Pausiert','Fehler']: raise ValueError('Scan läuft noch.')
+        if cloud.state['busy']:raise ValueError('iCloud-Auftrag läuft / iCloud job running')
+        if a in ('cloudScan','cloudExport','cloudConfirm'):return cloud.action(a,d)
         if a=='updateInstall' and callable(install_update):
             if d.get('automatic') or d.get('confirmed') is not True:raise ValueError('Manueller Start erforderlich')
             work=install_update(d.get('tag'))
@@ -223,7 +231,7 @@ class Handler(BaseHTTPRequestHandler):
         html=Path(__file__).with_name('ui.html').read_text('utf8')
         if os.name=='posix':
             html=html.replace('id="exitLinux" hidden','id="exitLinux"').replace('&#92;&#92;DiskStation&#92;photo','/mnt/NAS/photo')
-        for script in ('lang','preferences'):
+        for script in ('lang','preferences','icloud'):
             html=html.replace('/*'+script+'*/',Path(__file__).with_name(script+'.js').read_text('utf8'))
         with cleaner.db() as c:row=c.execute("SELECT value FROM settings WHERE name='language'").fetchone()
         html=html.replace('/*locale*/','en' if row==('en',) else 'de')
@@ -241,7 +249,7 @@ class Handler(BaseHTTPRequestHandler):
                 if d.get('session')!=now.session:raise ValueError()
                 return self.answer(thumb(Path(now.items[d['id']]['p']),d.get('second',-1)),'image/jpeg')
             result=api(a,d)
-            try:self.answer(result,'text/csv' if a in ('report','videoReport','treeCSV','batchCSV') else 'application/json')
+            try:self.answer(result,'text/csv' if a in ('report','videoReport','treeCSV','batchCSV','cloudCSV') else 'application/json')
             finally:
                 if a=='updateInstall' and closing:close_for_update()
         except (BrokenPipeError,ConnectionResetError):pass

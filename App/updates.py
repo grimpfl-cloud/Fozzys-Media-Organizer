@@ -5,7 +5,7 @@ APP=Path(__file__).resolve().parent
 DATA=APP.parent/'Daten' if os.name=='nt' else Path(os.environ.get('XDG_DATA_HOME') or Path.home()/'.local/share')/'fozzys-media-organizer'
 REPO='grimpfl-cloud/Fozzys-Media-Organizer'
 SUFFIX='Windows-x64.zip' if os.name=='nt' else 'Linux-x86_64.flatpak'
-CURRENT='3.2.0-beta.3'
+CURRENT='3.3.0-beta.1'
 LIMIT=350*1024**2
 gate=threading.Lock()
 def version(tag):
@@ -38,7 +38,7 @@ class Redirect(urllib.request.HTTPRedirectHandler):
             raise ValueError('Update redirect blocked')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 def fetch(url):
-    return urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={'User-Agent':'Fozzys-Media-Organizer/3.2'}),timeout=20)
+    return urllib.request.build_opener(Redirect()).open(urllib.request.Request(url,headers={'User-Agent':'Fozzys-Media-Organizer/3.3'}),timeout=20)
 def check(automatic=False,download=None):
     with gate:
         cfg=settings()
