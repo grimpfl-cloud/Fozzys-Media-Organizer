@@ -1,4 +1,4 @@
-# Handbuch · 3.2 Beta 3
+# Handbuch · 3.2 Beta 4
 
 [Windows und CachyOS installieren](INSTALL.md)
 
@@ -35,6 +35,8 @@ Unter **Ordner wählen** kannst du lokale Ordner, verbundene Laufwerke oder eine
 Unter **Quarantäne** die Vorschau öffnen und einzelne Dateien oder eine Sammelaktion zurückholen. Ein belegter Ursprungspfad wird nicht überschrieben. **Quarantäne löschen** betrifft nach Bestätigung alle im Verlauf erfassten gesicherten Dateien, auch aus früheren Quarantäneordnern. Eine manuell aussortierte Aufnahme kann die einzige Kopie sein. Der Ordner wird nicht pauschal geleert.
 
 ## 4. Quelle und Archiv abgleichen
+
+In der Schnellauswahl und unter „Eigene Auswahl“ kannst du vor der Vorschau „Nur Fotos“, „Nur Videos“ oder „Fotos & Videos“ wählen. Nach einem Wechsel musst du die Vorschau neu erstellen.
 
 **Nach Jahr sortieren → Eigene Auswahl** öffnen. Quellordner und Zielordner angeben. Unter **Jahr** ist **Dateidatum** vorausgewählt. Für die Priorisierung der Aufnahme wähle **Automatisch · Aufnahme bevorzugen**. Für unabhängige Videos **Nur Videos** wählen. **Ein Exemplar pro Inhalt · Ziel abgleichen** findet umbenannte Kopien auch in anderen Unterordnern des Zielordners. Der Abgleich kann auf dem NAS länger dauern.
 

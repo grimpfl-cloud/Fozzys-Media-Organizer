@@ -159,6 +159,7 @@ def api(a,d):
             threading.Thread(target=scan.batch,args=(plan,prefix,undo,target,deleting,override),daemon=False).start()
             return True
         if a=='videoPlan':
+            if d.get('kind') not in ('photo','video','both'):raise ValueError('Ungültige Medienart')
             job=Job()
             job.s.update(state='Suche',src=d['src'],dst=d['dst'],pairs=d['pairs'],encoded=d['encoded'])
             allphotos=bool(d.get('allphotos'))
@@ -171,6 +172,8 @@ def api(a,d):
             return True
         if a.startswith('video'):
             if d.get('id')!=job.s['id']:raise ValueError('Vorschau nicht mehr aktuell.')
+            if a in ('videoMove','videoPreview') and d.get('kind')!=job.s.get('kind'):
+                raise ValueError('Medienart geändert. Neue Vorschau erforderlich.')
             if a=='videoPreview':
                 result=job.preview_action(int(d['index']),d['action'],d.get('revision'))
                 if d['action']=='remove' and scan is not job.scan:scan=Scan()

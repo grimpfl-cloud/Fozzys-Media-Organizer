@@ -56,6 +56,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #results>.empty{border:1px dashed #3e5674;background:#101c2e;padding:42px 18px}
 html[lang=en] .imageBox.held:after{content:"In quarantine"}
 #video .row>strong.mint{min-width:132px;font-size:16px}
+#media{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0 0 18px;min-width:0}
+#media label{display:flex;align-items:center;gap:8px;cursor:pointer;border:1px solid #48585b;padding:8px 14px;border-radius:9px}
+#media label:has(:checked){background:#204034;color:var(--mint);border-color:var(--mint)}
+#media input{accent-color:var(--mint);margin:0;width:16px;height:16px}
+#media label:focus-within{outline:2px solid white;outline-offset:3px}
+#media:disabled label{opacity:.65;cursor:default}
 </style>
 <header><div><svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 64 64">
 <rect width="46" height="46" rx="17" fill="#192943"/>
@@ -65,7 +71,7 @@ html[lang=en] .imageBox.held:after{content:"In quarantine"}
 <circle cx="32" cy="33" r="13" fill="#162435" stroke="#fff2df" stroke-width="2.5"/>
 <circle cx="32" cy="33" r="7" fill="#67dfce"/><circle cx="35" cy="30" r="3" fill="#fff"/>
 <path d="M27 48H37L32 53Z" fill="#192943"/></svg>
-<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.2 BETA 3</small><span class="grow"></span>
+<strong>Fozzys <span>Media Organizer</span></strong><small class="version">3.2 BETA 4</small><span class="grow"></span>
 <button id="switch">Nach Jahr sortieren →</button><button id="options">Updates</button><button id="exitLinux" hidden>Beenden</button><select id="language" aria-label="Language"><option value="de">DE</option><option value="en">EN</option></select></div></header>
 <dialog id="prefs"><h2>Updates</h2><p id="uHint"></p><label>GitHub Repository<br><input type="text" id="repo" readonly style="width:100%"></label>
 <p><b id="installed"></b> · <select id="channel"><option value="stable">Stabil</option><option value="beta">Stabil + Beta</option></select></p>
@@ -74,8 +80,14 @@ html[lang=en] .imageBox.held:after{content:"In quarantine"}
 <div class="row"><button id="uClose">Schließen</button><button id="uSave">Speichern</button><button id="uCheck" class="primary">Jetzt prüfen</button><button id="uDownload" hidden>Herunterladen</button><button id="uInstall" class="primary" hidden>Jetzt aktualisieren</button></div><p class="path mint" id="uState" role="status"></p></dialog>
 <main><div id="notice"></div><section id="video" hidden>
 <h1 id="moveTitle">Medien nach Jahr sortieren</h1>
-<div class="row" style="margin-bottom:15px"><button id="full">Alle Fotos &amp; Videos nach Jahr verschieben</button><button id="custom" class="active">Eigene Auswahl</button></div>
+<div class="row" style="margin-bottom:15px"><button id="full">Schnellauswahl</button><button id="custom" class="active">Eigene Auswahl</button></div>
 <section class="panel">
+<fieldset id="media" aria-labelledby="mediaLabel">
+<strong class="mint" id="mediaLabel">Medienart</strong>
+<label><input name="moveKind" type="radio" value="photo" checked>Nur Fotos</label>
+<label><input name="moveKind" type="radio" value="video">Nur Videos</label>
+<label><input name="moveKind" type="radio" value="both">Fotos &amp; Videos</label>
+</fieldset>
 <div class="row"><strong class="mint">Quellordner</strong><input id="va" class="grow" type="text" placeholder="Quellordner für Fotos und Videos" aria-label="Quellordner"><button id="pa">Quelle wählen</button></div>
 <div class="row space"><strong class="mint">Zielordner</strong><input id="vb" class="grow" type="text" placeholder="Zielordner für die Jahresordner" aria-label="Zielordner"><button id="pb">Ziel wählen</button></div>
 <div class="space"><label><input id="byyear" type="checkbox" checked> Jahresordner vor die Originalstruktur setzen</label></div>
@@ -85,11 +97,11 @@ html[lang=en] .imageBox.held:after{content:"In quarantine"}
 <option value="prune">Nur bereits im Zielordner vorhandene Kopien aus dem Quellordner löschen</option>
 </select><label for="dateMode">Jahr</label><select id="dateMode"><option value="file" selected>Dateidatum</option><option value="auto">Automatisch · Aufnahme bevorzugen</option></select></div>
 <p class="dangertext" id="cleanHint" hidden>Endgültiges Löschen im Quellordner ohne Quarantäne. Vor jeder Löschung muss eine bytegleiche Datei im Zielordner vorhanden sein. Geschützte Dateiverbünde werden übersprungen.</p>
-<p id="allnote" hidden class="warn">Fotos und Videos einschließlich Kopien. Geschützte Verbünde sowie AAE und XMP bleiben im Quellordner. Der Zielordner wird übersprungen.</p>
-<div id="settings"><div class="row space"><select id="media" aria-label="Medienart"><option value="photo">Nur Fotos</option><option value="video">Nur Videos</option><option value="both">Fotos und Videos</option></select><label><input id="unique" type="checkbox" checked> Ein Exemplar pro Inhalt · Ziel abgleichen</label></div>
+<p id="allnote" hidden class="warn">Alle Dateien der gewählten Medienart einschließlich Kopien. Geschützte Verbünde sowie AAE und XMP bleiben im Quellordner. Der Zielordner wird übersprungen.</p>
+<div id="settings"><div class="row space"><label><input id="unique" type="checkbox" checked> Ein Exemplar pro Inhalt · Ziel abgleichen</label></div>
 <div class="row space"><label><input id="encoded" type="checkbox" checked> Kodierjahr als letzte Möglichkeit</label><label class="warn"><input id="pairs" type="checkbox"> Andere geschützte Dateien einzeln verschieben</label></div>
 <p class="muted">Die Videosuche prüft die Quelle bei jeder Vorschau neu. Im Modus „Verschieben“ bleiben zusätzliche Kopien bei aktiviertem Zielabgleich im Quellordner. Der Schutz hält gleichnamige Dateien zusammen.</p></div>
-<p class="mint">Nur bestätigte Videos werden eingeplant. Erkannte Live Photos, mögliche Bildpaare und unklare Videodateien bleiben im Quellordner.</p>
+<p id="videoHint" class="mint" hidden>Nur bestätigte Videos werden eingeplant. Erkannte Live Photos, mögliche Bildpaare und unklare Videodateien bleiben im Quellordner.</p>
 <div class="row"><button id="plan" class="primary">Vorschau erstellen</button><button id="vstop" hidden>Anhalten</button><span class="grow"></span><button id="videoStats" hidden>Statistik</button><span id="vinfo" class="mint"></span></div>
 <progress id="vprogress" hidden></progress><div id="vpath" class="muted path"></div><div class="rates" id="videoRates" hidden></div>
 </section>
@@ -619,15 +631,22 @@ async function storage(R,rev){
 poll(true);setInterval(()=>{if(waiting&&!busy)poll()},850)
 let job={},page=0,mode=false,dirty=false,updating=false
 let allphotos=false
-const yearDefaults=['file','auto']
+const yearDefaults=['file','auto'],mediaDefaults=['photo','both']
+const moveKind=()=>$('media').querySelector(':checked').value
+function setKind(kind){
+ for(const radio of $('media').querySelectorAll('input'))radio.checked=radio.value===kind
+}
+function mediaLabel(){return $('media').querySelector(':checked').parentNode.textContent.trim()}
 function chooseMode(value){
  yearDefaults[Number(allphotos)]=$('dateMode').value
+ mediaDefaults[Number(allphotos)]=moveKind()
  allphotos=value
+ setKind(mediaDefaults[Number(value)])
  $('dateMode').value=yearDefaults[Number(value)]
  $('settings').hidden=value;$('allnote').hidden=!value
- $('moveTitle').textContent=value?'Alle Fotos & Videos nach Jahr verschieben':'Medien nach Jahr sortieren'
+ $('moveTitle').textContent='Medien nach Jahr sortieren'
  $('full').classList.toggle('active',value);$('custom').classList.toggle('active',!value)
- $('plan').textContent=value?'Alle Fotos & Videos erfassen':'Vorschau erstellen'
+ updatePolicy()
 }
 $('full').onclick=()=>{chooseMode(true);changed()}
 $('custom').onclick=()=>{chooseMode(false);changed()}
@@ -642,14 +661,16 @@ $('quick').onclick=async()=>{
 function updatePolicy(){
  const clean=$('policy').value!=='normal'
  $('cleanHint').hidden=!clean
+ $('videoHint').hidden=moveKind()==='photo'
+ $('encoded').parentNode.hidden=moveKind()==='photo'||$('dateMode').value==='file'
  $('allnote').hidden=!allphotos||clean
  $('unique').parentNode.hidden=clean
  $('pairs').parentNode.hidden=clean
  $('byyear').parentNode.hidden=$('policy').value==='prune'
- $('plan').textContent=clean?'Ziel prüfen und Vorschau erstellen':allphotos?'Alle Fotos & Videos erfassen':'Vorschau erstellen'
+ $('plan').textContent=clean?'Ziel prüfen und Vorschau erstellen':'Vorschau erstellen'
 }
 const controls=['policy','dateMode','byyear','full','custom','va','vb','pa','pb','media','unique','pairs','encoded','plan']
-function changed(){updatePolicy();dirty=true;$('videoRates').hidden=true;$('vpath').textContent='';for(let id of ['vcount','vmoved','vlocked','verrors'])$(id).textContent='–';$('vresult').hidden=true;$('years').replaceChildren();$('vinfo').textContent='Neue Vorschau erforderlich'}
+function changed(){updatePolicy();dirty=true;$('vmove').disabled=true;$('vrows').replaceChildren();$('videoRates').hidden=true;$('vpath').textContent='';for(let id of ['vcount','vmoved','vlocked','verrors'])$(id).textContent='–';$('vresult').hidden=true;$('years').replaceChildren();$('vinfo').textContent='Neue Vorschau erforderlich'}
 for(let i of ['policy','dateMode','byyear','va','vb','media','unique','pairs','encoded'])$(i).oninput=changed
 for(let i of ['a','b'])$('p'+i).onclick=async()=>{let p=await call('pick');if(p){$('v'+i).value=p;changed()}}
 $('switch').onclick=async()=>{
@@ -667,8 +688,14 @@ $('plan').onclick=async()=>{
  const clean=id=>$(id).value.trim().replace(/^"|"$/g,'')
  if(!clean('va')||!clean('vb'))return msg('Bitte beide Ordner angeben.')
  $('vinfo').textContent='Quelle öffnen …'
- await call('videoPlan',{policy:$('policy').value,filedate:$('dateMode').value==='file',src:clean('va'),dst:clean('vb'),byyear:$('byyear').checked,allphotos,pairs:allphotos||$('pairs').checked,encoded:$('encoded').checked,kind:allphotos?'both':$('media').value,unique:!allphotos&&$('unique').checked})
+ for(const id of [...controls,'switch'])$(id).disabled=true
+ try{
+ await call('videoPlan',{policy:$('policy').value,filedate:$('dateMode').value==='file',src:clean('va'),dst:clean('vb'),byyear:$('byyear').checked,allphotos,pairs:allphotos||$('pairs').checked,encoded:$('encoded').checked,kind:moveKind(),unique:!allphotos&&$('unique').checked})
  dirty=false;page=0;await refreshVideo(true)
+ }catch(e){
+  for(const id of [...controls,'switch'])$(id).disabled=false
+  changed();msg(e.message)
+ }
 }
 $('vstop').onclick=async()=>{await call('videoStop');$('vstop').disabled=true;$('vstop').textContent='Hält nach aktueller Datei an …'}
 let selecting=false
@@ -697,9 +724,9 @@ for(let id of ['selectPlus','selectMinus'])$(id).onclick=()=>{
 }
 $('vmove').onclick=()=>{
  if(dirty||job.state!=='Vorschau'||selecting||!job.selected)return
- $('managerCount').textContent=$('marked').textContent
+ $('managerCount').textContent=mediaLabel()+' · '+$('marked').textContent
  $('managerPaths').textContent='Von '+job.src+' → '+job.dst
- $('managerHint').textContent=(job.pairs?'Gleichnamige Begleitdateien können getrennt werden. ':'')+'Die markierten Dateien verschwinden aus dem Quellordner. Prüfe deine Sicherung. Der Umzug kann nicht automatisch rückgängig gemacht werden.'
+ $('managerHint').textContent=(!job.allphotos&&job.pairs?'Gleichnamige Begleitdateien können getrennt werden. ':'')+'Die markierten Dateien verschwinden aus dem Quellordner. Prüfe deine Sicherung. Der Umzug kann nicht automatisch rückgängig gemacht werden.'
  if(job.policy!=='normal')$('managerHint').textContent='Nur aus dem Quellordner löschen, nach erneutem Inhaltsvergleich mit dem Zielordner. Kein Papierkorb und keine Rückgängig-Funktion. Bei fehlender Kopie im Zielordner bleibt die Datei im Quellordner.'
  $('okMove').textContent=job.deleteCount?num(job.selected-job.deleteCount)+' verschieben · '+num(job.deleteCount)+' endgültig löschen':'Auswahl jetzt verschieben'
  $('okMove').className=job.deleteCount?'danger':'primary'
@@ -708,8 +735,9 @@ $('vmove').onclick=()=>{
 $('cancelMove').onclick=()=>$('manager').close()
 $('okMove').onclick=async()=>{
  $('manager').close()
+ if(dirty||moveKind()!==job.kind)return changed()
  $('vmove').disabled=true;page=0
- await call('videoMove',{id:job.id,revision:job.revision,deleteCount:job.deleteCount});await refreshVideo(true)
+ await call('videoMove',{kind:moveKind(),id:job.id,revision:job.revision,deleteCount:job.deleteCount});await refreshVideo(true)
 }
 $('vexport').onclick=async()=>{
  const u=URL.createObjectURL(await call('videoReport',{id:job.id},true)),a=document.createElement('a')
@@ -732,7 +760,7 @@ async function videoRows(){
  const status=tr.lastElementChild,old=status.firstChild.textContent
  status.firstChild.textContent=action==='remove'?'Vergleiche Quellordner und Zielordner …':'Öffne Datei …'
  try{
- await call('videoPreview',{id,revision,index,action})
+ await call('videoPreview',{kind:moveKind(),id,revision,index,action})
  if(action==='remove')await refreshVideo(true)
  else status.firstChild.textContent=old
  }catch(e){status.firstChild.textContent=e.message}
@@ -770,8 +798,8 @@ async function refreshVideo(force){
  job=await call('videoStatus')
  const active=['Suche','Vorschau läuft','Verschieben'].includes(job.state)
  for(let id of [...controls,'switch'])$(id).disabled=active
- if(force&&job.src){chooseMode(!!job.allphotos);$('policy').value=job.policy||'normal';$('dateMode').value=job.filedate?'file':'auto';updatePolicy();$('byyear').checked=job.byyear!==false;$('va').value=job.src;$('vb').value=job.dst}
- if(force&&job.src&&!job.allphotos){$('pairs').checked=!!job.pairs;$('encoded').checked=!!job.encoded;$('media').value=job.kind;$('unique').checked=!!job.unique}
+ if(force&&job.src){chooseMode(!!job.allphotos);setKind(job.kind);$('policy').value=job.policy||'normal';$('dateMode').value=job.filedate?'file':'auto';updatePolicy();$('byyear').checked=job.byyear!==false;$('va').value=job.src;$('vb').value=job.dst}
+ if(force&&job.src&&!job.allphotos){$('pairs').checked=!!job.pairs;$('encoded').checked=!!job.encoded;$('unique').checked=!!job.unique}
  $('vinfo').textContent=job.state+(active?' · '+job.done+' / '+job.total:'')
  if(active){
  const target=job.stage==='Ziel durchsuchen und vergleichen'
@@ -794,7 +822,7 @@ async function refreshVideo(force){
  let o=add(select,'option',t);o.value=v
  }
  }
- $('overview').textContent=num(n)+' von '+num(job.found||0)+' Dateien eingeplant · Alle Vorschauseiten zusammen'+(job.qtCount?' · '+job.qtCount+' ausgeschlossene Clips':'')+(job.conflicts?' · '+job.conflicts+' Zielpfade belegt':'')+(job.errors?' · Bitte Fehler in der Liste prüfen.':'')
+ $('overview').textContent=mediaLabel()+' · '+num(n)+' von '+num(job.found||0)+' Dateien eingeplant · Alle Vorschauseiten zusammen'+(job.qtCount?' · '+job.qtCount+' ausgeschlossene Clips':'')+(job.conflicts?' · '+job.conflicts+' Zielpfade belegt':'')+(job.errors?' · Bitte Fehler in der Liste prüfen.':'')
  $('overview').className=job.errors?'space warn':'space mint'
 
  if(force||before!==job.state){
@@ -804,6 +832,7 @@ async function refreshVideo(force){
  }
 }
 setInterval(async()=>{if(mode&&!updating&&!dirty&&$('switch').disabled){updating=true;try{await refreshVideo(false)}finally{updating=false}}},650)
+updatePolicy()
 call('videoStatus').then(v=>{if(v.state!=='Bereit'&&v.state!=='Fehler'&&!mode)$('switch').click()})
 /*preferences*/
 </script></html>

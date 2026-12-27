@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0-beta.4 · 2026-12-27
+
+- Added a visible photo, video or combined filter to both move modes. Changing the selection invalidates the preview. The server checks the selected type before moving files.
+
 ## 3.2.0-beta.3 · 2026-12-27
 
 - Windows one-click installation with package checks, file and database backups, restart and rollback on startup failure.

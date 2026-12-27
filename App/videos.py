@@ -119,6 +119,7 @@ class Job:
             except Exception as e:self.rates.finish();self.s.update(state='Fehler',message=str(e),current='')
         threading.Thread(target=work,daemon=False).start()
     def plan(self,src,dst,pairs,encoded,kind='video',unique=False,scan=None,allphotos=False,byyear=True,policy='normal',filedate=False):
+        if kind not in ('photo','video','both'):raise ValueError('Ungültige Medienart')
         if policy not in ('normal','merge','prune'):raise ValueError('Unbekannte Aktion')
         cleanup=policy!='normal'
         if cleanup:unique=True
@@ -127,7 +128,7 @@ class Job:
         self.a,self.b,self.pairs=a,b,pairs
         self.s.update(src=str(a),dst=str(b),state='Suche',kind=kind,unique=unique)
         self.allphotos=allphotos
-        if allphotos and (kind not in ('photo','both') or (not cleanup and (unique or not pairs))):raise ValueError('Ungültiger Medienmodus')
+        if allphotos and not cleanup and (unique or not pairs):raise ValueError('Ungültiger Medienmodus')
         self.s.update(allphotos=allphotos,byyear=byyear)
         self.video_only=kind=='video'
         if allphotos or kind in ('video','both') or scan is None or scan.status['phase']!='Fertig' or scan.root!=a:

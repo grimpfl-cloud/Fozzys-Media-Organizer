@@ -1,4 +1,4 @@
-# Fozzys Media Organizer · 3.2 Beta 3
+# Fozzys Media Organizer · 3.2 Beta 4
 
 [Windows and CachyOS installation](INSTALL.md#english)
 
@@ -21,6 +21,8 @@ Identical files are grouped by size and content digest. Use the bin to move a fi
 ## Reorganize an archive
 
 ![Year sorting and preview](preview.png)
+
+In Quick selection and Custom selection, choose Photos only, Videos only or Photos & videos before previewing. Create a new preview after changing the selection.
 
 Open **Sort by year → Custom selection**. Select the source and destination folders. Custom selection defaults to **File date**. The full move defaults to **Automatic**. Select Videos only for standalone videos. Enable destination comparison to find existing copies under different names. Underlined paths open the existing files for comparison.
 

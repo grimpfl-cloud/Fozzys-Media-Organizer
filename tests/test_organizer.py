@@ -29,6 +29,34 @@ class TestOrganizer(unittest.TestCase):
         j.plan(self.a,self.b,False,True,'photo',True,policy=mode)
         self.assertEqual('Vorschau',j.s['state'])
         return j
+    def test_move_kind(self):
+        clip=self.a/'film.mp4'
+        clip.write_bytes(b'clip')
+        with patch.object(quicktime,'classify',return_value=''):
+            for quick in [False,True]:
+                for kind,expected in [('photo',{self.p.name}),('video',{clip.name}),('both',{self.p.name,clip.name})]:
+                    with self.subTest(quick=quick,kind=kind):
+                        j=videos.Job()
+                        j.plan(self.a,self.b,True,True,kind,False,allphotos=quick,filedate=True)
+                        self.assertEqual({Path(row['src']).name for row in j.rows},expected)
+    def test_wrong_kind(self):
+        with patch.object(start,'job',self.plan()):
+            for action in ('videoPreview','videoMove'):
+                with self.assertRaisesRegex(ValueError,'Medienart'):
+                    start.api(action,dict(id=start.job.s['id'],kind='video',revision=0))
+            with self.assertRaisesRegex(ValueError,'Medienart'):
+                start.api('videoPlan',{'kind':'xxx'})
+            self.assertTrue(self.p.exists())
+    def test_quick_photo_only(self):
+        clip=self.a/'film.mov'
+        clip.write_bytes(b'clip')
+        j=videos.Job()
+        j.plan(self.a,self.b,True,True,'photo',False,allphotos=True,filedate=True)
+        j.begin(0)
+        j.move()
+        self.assertTrue(clip.exists())
+        self.assertFalse(self.p.exists())
+        self.assertEqual(next(self.b.rglob(self.p.name)).read_bytes(),self.orig)
     def test_confirmed(self):
         j=self.plan()
         self.assertEqual(j.rows[0]['match'],str(self.to))
@@ -127,8 +155,8 @@ class TestOrganizer(unittest.TestCase):
         for channel in ('stable','beta'):
             updates.save(dict(repo='sample/other',channel=channel,auto=True))
             self.assertEqual(updates.settings()['repo'],updates.REPO)
-            name='Fozzys-Media-Organizer-3.2.0-beta.4-'+updates.SUFFIX
-            feed=[dict(tag_name='v3.2.0-beta.4',draft=False,prerelease=True,body='notes',
+            name='Fozzys-Media-Organizer-3.2.0-beta.5-'+updates.SUFFIX
+            feed=[dict(tag_name='v3.2.0-beta.5',draft=False,prerelease=True,body='notes',
                        assets=[dict(name=name,size=3,digest='sha256:'+'1'*64)])]
             with patch.object(updates,'fetch',return_value=io.BytesIO(json.dumps(feed).encode())) as f:
                 result=updates.check(True)
